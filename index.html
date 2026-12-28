@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#dbf3ff">
+<title>期末英语复习清单</title>
+<meta name="description" content="免费复习期末英语五大题型，听力、专业术语、阅读理解、段落翻译和作文。">
+<style>@font-face{font-family:Summer;src:url(display.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(#75bbeb50 .95px,transparent 1px) center/15px 15px,#dcf4ff;color:#103e76;font:16px/1.5 "Microsoft YaHei","PingFang SC",sans-serif}
+.library{position:absolute;height:0;width:0;overflow:hidden}
+h1,h2,p{margin:0}a{text-decoration:none;color:inherit}button{border:none;font:inherit;background:none;color:inherit;padding:0;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible+span{outline:3px dashed #1267b0;outline-offset:5px}
+.desk{width:min(90%,1190px);margin:auto;min-height:100svh;display:flex;flex-direction:column}
+.top,footer,.logo,.portfolio,.progress,#tip{display:flex;align-items:center}
+.top,footer{justify-content:space-between}
+.top{padding-top:clamp(15px,2.8vh,42px);color:#0a5096;font-weight:700}
+.logo{font-size:17px;gap:9px}.logo svg{width:41px;height:32px}.portfolio{gap:8px;font-size:16px}
+.portfolio:hover{box-shadow:inset 0 -8px #ffe457}
+main{margin-block:auto;padding:clamp(17px,3vh,44px) 0}
+.hero{position:relative;width:max-content;margin:0 auto clamp(36px,6.2vh,78px);isolation:isolate}
+h1{font:normal clamp(52px,min(6.2vw,9.1vh),86px)/1.24 Summer,"Microsoft YaHei",sans-serif;letter-spacing:.025em;transform:rotate(-2deg);text-shadow:2px 3px white;color:#0b417f}
+h1:before{content:"";position:absolute;z-index:-1;inset:65% -2% 1%;background:#ffe34c;clip-path:polygon(1% 8%,62% 2%,100% 0,99% 48%,100% 95%,60% 90%,0 100%,1% 56%,0 30%)}
+.hero svg{position:absolute}.sun{width:15%;height:105%;bottom:37%;left:102%;transform:rotate(10deg)}
+.wave{width:15%;height:36%;right:-20%;bottom:-3%;color:#3597e2}
+.plane{width:38%;height:110%;right:104%;top:12%}
+.cards{display:grid;grid-template-columns:1.04fr 1fr 1fr;gap:clamp(18px,2vw,30px);grid-template-rows:repeat(2,clamp(185px,min(27vh,19vw),259px))}
+.listening{--c:#63bdff;--d:#2979c8;--ink:#1259a4;--a:#d6efff;grid-row:span 2}
+.terms{--c:#ff9449;--d:#df6924;--ink:#ab4915;--a:#ffe7c5}
+.reading{--c:#62d3a3;--d:#29a27a;--ink:#066d56;--a:#d5f7e7}
+.translation{--c:#ff9288;--d:#e2685f;--ink:#b93d3d;--a:#ffe1dc}
+.writing{--c:#ffcf33;--d:#e4a327;--ink:#94530a;--a:#fff1af}
+article{position:relative;isolation:isolate;border:6px solid var(--c);border-radius:14px;box-shadow:0 4px var(--d),0 12px 17px #264f8030;transition:transform .22s,box-shadow .22s;background:#fffef6 linear-gradient(90deg,#60a5ce18 1px,transparent 1px) center/20px 20px}
+article:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#60a5ce18 1px,transparent 1px) center/20px 20px;border-radius:8px;box-shadow:inset 0 -3px white,inset 0 -5px var(--a)}
+article>a{display:flex;flex-direction:column;justify-content:center;position:relative;height:100%;padding:12px 0 0 6%}
+.score{position:absolute;top:-9px;right:6%;color:var(--ink);font:normal 14px Summer,sans-serif;background:var(--a);padding:8px 8px 15px;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);text-align:center}
+.score strong{font:italic bold 19px Georgia,serif}
+label{display:flex;align-items:center;gap:8px;cursor:pointer;position:absolute;left:6%;top:6%;font:italic bold clamp(14px,1.18vw,18px) Georgia,serif;color:var(--ink);min-height:28px;padding-right:8px}
+input{opacity:0;width:20px;height:20px;position:absolute;margin:0;cursor:pointer}
+label span{display:grid;place-items:center;background:white;position:relative;width:19px;height:19px;border:2px solid;border-radius:4px;pointer-events:none}
+label svg{width:21px;height:19px;transform:translate(0,-5px) scale(0);transition:transform .2s}
+label:hover span,input:checked+span{background:var(--a)}
+input:checked+span svg{transform:translate(0,-5px) scale(1)}
+h2{font:normal clamp(27px,min(2.55vw,4.2vh),37px)/1.35 Summer,"Microsoft YaHei",sans-serif;position:relative;width:max-content;isolation:isolate}
+h2:after{content:"";position:absolute;inset:68% -2% 5%;background:var(--a);transform:rotate(-2deg);z-index:-1}
+.meta{color:var(--ink);font:normal clamp(14px,1.2vw,17px) Summer,sans-serif;margin-top:8px;word-spacing:2px}
+.arrow{position:absolute;left:6%;bottom:9%;color:var(--ink);width:44px;height:21px;transition:transform .22s}
+.illustration{position:absolute;right:1%;width:49%;height:73%;bottom:4%;transition:transform .3s}
+.writing .illustration{width:54%;right:-2%}
+.listening>a{padding:0;align-items:center;justify-content:flex-start}
+.listening label{top:3%;left:7%}.listening .score{right:7%}
+.listening .illustration{position:static;width:98%;height:51%;margin:14% 0 2%}
+.listening h2{font-size:clamp(35px,min(3.3vw,5.3vh),48px)}
+.listening .meta{font-size:clamp(16px,1.42vw,21px);margin-top:5px}
+.listening .arrow{left:calc(50% - 24px);width:48px;bottom:6%}
+@media(hover:hover){
+ article:has(a:hover){transform:translateY(-5px);box-shadow:0 6px var(--d),0 22px 25px #264f8028}
+ a:hover .illustration{transform:rotate(4deg) scale(1.055)}a:hover .arrow{transform:translateX(7px)}
+ #tip:hover{transform:rotate(-2deg)}
+}
+footer{padding:12px 0 clamp(18px,3.3vh,48px)}
+.progress{gap:8px;font:16px Summer,sans-serif;color:#14538f}.progress svg{width:21px;height:22px}
+output{font:bold italic 19px Georgia,serif}
+.meter{width:106px;height:10px;border-radius:10px;overflow:hidden;background:#fff;border:1.5px solid #529ad1;margin-left:6px}.meter i{display:block;width:0;height:100%;background:#309bec;transition:width .3s}
+#tip{font:16px Summer,sans-serif;background:#ffe268;border:2px solid #124d86;box-shadow:0 3px #124d86;border-radius:30px;padding:0 17px 0 6px;height:40px;gap:4px;transition:transform .2s}
+#tip svg{height:53px;width:41px;transform:rotate(-10deg) translateY(-4px)}
+dialog{background:#fffef6;color:inherit;text-align:center;border:6px solid #ffcf33;border-radius:18px;box-shadow:0 5px #d99611,0 20px 72px #0727504a;padding:20px 28px 24px;width:min(90vw,376px)}
+dialog::backdrop{background:#092e5978;backdrop-filter:blur(6px)}
+dialog svg{width:50px;height:58px;transform:rotate(8deg)}
+dialog h2{font-size:26px;margin:0 auto;--a:#ffe477}
+dialog img{display:block;width:100%;max-width:255px;height:auto;margin:16px auto 10px}
+dialog p{font:16px Summer,sans-serif}dialog button{position:absolute;right:10px;top:7px;height:37px;width:37px;font-size:25px;line-height:1}
+@media(max-height:740px) and (min-width:961px){
+ .top{padding-top:12px}footer{padding-bottom:17px}main{padding-block:16px}.hero{margin-bottom:32px}
+ .listening .illustration{margin-top:43px;height:49%}
+}
+@media(min-width:761px) and (max-width:960px){
+ .desk{width:94%}.cards{gap:15px}article{border-width:5px}h2{font-size:24px}.meta{font-size:13px}
+ .listening .illustration{margin-top:46px;height:46%}.listening h2{font-size:31px}
+ .illustration{width:48%;bottom:1%}.plane{max-width:31%}
+}
+@media(max-width:760px){
+ .desk{width:min(92%,540px)}.top{padding-top:16px}.portfolio,.logo{font-size:14px;gap:5px}.logo svg{width:33px}
+ .plane,.wave{display:none}.sun{width:17%;left:100%;bottom:41%}
+ main{padding:22px 0 16px}h1{font-size:min(9.1vw,52px)}.hero{margin-bottom:31px;left:-3%}
+ .cards{grid-template-columns:1fr 1fr;grid-template-rows:clamp(131px,18vh,167px) repeat(2,clamp(164px,24vh,218px));gap:16px 12px}
+ article{border-width:4px;border-radius:10px;box-shadow:0 3px var(--d),0 7px 10px #264f801c}
+ .listening{grid-column:span 2;grid-row:auto}
+ .listening>a{align-items:flex-start;justify-content:center;padding:19px 0 0 5%}
+ .listening h2{font-size:min(7.4vw,36px)}.listening .meta{font-size:min(3.9vw,18px)}
+ .listening .illustration{position:absolute;right:1%;width:50%;height:90%;margin:0;bottom:1%}
+ article label,.listening label{font-size:13px;gap:5px;top:3%;left:6%;min-height:30px}
+ label span{width:16px;height:16px}label svg{width:18px;height:16px}
+ .score,.listening .score{font-size:12px;top:-6px;padding:6px 5px 11px;right:5%}.score strong{font-size:15px}
+ article:not(.listening)>a{align-items:center;justify-content:flex-end;padding:0 0 8%}
+ article:not(.listening) .illustration{position:static;height:48%;width:81%;margin-bottom:2%}
+ h2{font-size:clamp(21px,5.6vw,30px)}.meta{font-size:14px;margin-top:3px;word-spacing:0}
+ .arrow{display:none}footer{padding:10px 0 18px}.progress{font-size:14px;gap:5px}.meter{width:10vw;margin-left:0}
+ #tip{height:35px;padding-right:12px;font-size:14px;padding-left:3px}#tip svg{width:33px}
+}
+@media(max-width:360px){.meter{display:none}.meta{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.chapter{position:absolute;pointer-events:none;left:calc(6% + 64px);top:6%;font:italic bold clamp(14px,1.18vw,18px)/28px Georgia,serif;color:var(--ink)}
+.listening .chapter{left:calc(7% + 64px);top:3%}
+@media(min-width:761px) and (max-width:960px){
+ .chapter,.listening .chapter{font-size:13px;margin-left:-10px}
+ .writing .illustration{width:50%}
+ .cards{grid-template-rows:repeat(2,clamp(185px,24vh,243px))}
+}
+@media(max-width:840px) and (min-width:761px){.chapter,.listening .chapter{display:none}}
+@media(max-width:760px){
+ .chapter,.listening .chapter{left:calc(6% + 48px);top:3%;font-size:13px;line-height:30px}
+ .listening .illustration{height:78%;bottom:3%}
+}
+@media(max-width:495px){article:not(.listening) .chapter{display:none}}
+@media(max-width:760px) and (max-height:710px){
+ .top{padding-top:8px}main{padding-block:10px}.hero{margin-bottom:18px}
+ .cards{grid-template-rows:clamp(110px,17vh,124px) repeat(2,clamp(145px,23.5vh,167px));gap:12px}
+ article:not(.listening) .illustration{height:43%;margin-bottom:0}
+ article:not(.listening)>a{padding-bottom:5%}
+ footer{padding:8px 0 12px}
+}
+
+</style>
+<link rel="icon" href="fish.svg" type="image/svg+xml">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="5051e328-f1e5-4256-92c8-b26d43e7c329" data-domains="english.stonefish.work" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-fetch-credentials="omit" data-performance="false" data-errors="false"></script>
+</head>
+<body>
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#1c67bc" opacity=".46"/></pattern>
+<pattern id="slots" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M2 0V6" stroke="#1556ae" stroke-width="2.4"/></pattern>
+<pattern id="tape" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(27)"><rect width="12" height="12" fill="#ffe05b"/><rect width="5" height="12" fill="#ffef9b"/></pattern>
+<g id="spark" stroke="#194fa0" fill="#ffdb35" stroke-width="2" stroke-linejoin="round"><path d="M0 -13Q1 0 9 0Q1 0 0 13Q-1 0 -9 0Q-1 0 0 -13"/></g>
+<symbol id="sun" viewBox="0 0 66 62">
+<g stroke-linecap="round" fill="none" stroke="#ffb020" stroke-width="4"><path d="M34 2v6M50 7l-4 5M60 18l-6 3M63 34l-6-1M55 49l-5-4M42 58l-2-6M25 59l2-6M11 51l5-5M3 36l6-1M4 21l6 2M17 7l4 5"/></g><circle cx="33" cy="31" r="19" fill="#ffda2b"/><g stroke="#17498a" fill="none" stroke-width="2.3" stroke-linecap="round"><path d="M26 29v2M40 29v2M29 36q4 4 8-1"/></g><path stroke="#fb7d47" stroke-width="3" stroke-linecap="round" d="M20 34h3M43 34h3"/></symbol>
+<symbol id="fish" viewBox="0 0 64 46"><g stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="none" stroke-linecap="round"><path d="M14 21Q36 0 56 23Q37 43 14 21L3 32L5 12L14 21M33 13Q29 23 35 32"/><path d="M50 9l2-5M56 13l5-3M44 20v1"/></g></symbol>
+<symbol id="wave" viewBox="0 0 88 30"><path d="M3 9q8 7 16 0q8 7 16 0q8 7 16 0q8 7 16 0q8 7 16 0M19 20q8 7 16 0q8 7 16 0q8 7 16 0" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="tick" viewBox="0 0 32 26"><path d="M3 13Q8 16 12 23Q18 10 29 3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+<symbol id="playbook" viewBox="0 0 360 223">
+<g stroke="#174d99" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M40 123C24 65 96 27 173 41S336 53 329 127S220 215 104 199Q25 193 40 123" stroke="none" fill="#bdeaff"/>
+<path d="M61 179Q131 143 265 177Q305 192 233 201L105 205Z" stroke="none" fill="url(#grain)"/>
+<path d="M274 117C342 128 316 206 224 195C130 187 37 240 39 170Q41 150 69 151"/>
+<g transform="rotate(-8 155 128)">
+<rect x="65" y="46" width="40" height="19" rx="4" fill="#fff"/>
+<rect x="150" y="47" width="26" height="16" rx="3" fill="#ff7442"/>
+<path d="M182 60V48H234V60M208 48V59" fill="white"/>
+<rect x="58" y="64" width="198" height="123" rx="14" fill="#247cdf"/>
+<rect x="52" y="56" width="197" height="122" rx="13" fill="#ffda42"/>
+<rect x="62" y="67" width="145" height="99" rx="8" fill="#fffef5"/>
+<path fill="#65c3ff" d="M63 89H206V145H63Z" stroke-width="2"/>
+<path d="M64 139H205V145H64Z" fill="#ff7542" stroke="none"/>
+<rect x="77" y="99" width="114" height="35" rx="17" fill="#174c96"/>
+<rect x="107" y="109" width="53" height="15" rx="2" fill="#d8f1ff"/>
+<g fill="#fffef5" stroke-width="2"><circle cx="96" cy="116" r="14"/><circle cx="171" cy="116" r="14"/></g>
+<g stroke-width="4.5"><circle cx="96" cy="116" r="6"/><circle cx="171" cy="116" r="6"/></g>
+<path d="M74 78h26M106 78h7M163 77h31M95 165l4-11h73l4 11" stroke-width="2.4"/>
+<path d="M78 78h17" stroke="#ff7646" stroke-width="7"/>
+<rect x="216" y="108" width="23" height="52" fill="url(#slots)" stroke="none"/>
+<circle cx="227" cy="83" r="9" fill="#ff734d"/>
+<path d="M227 83l5-5"/>
+</g>
+<g transform="rotate(20 256 92)">
+<path d="M219 114V73C219 5 316 5 316 73V114H306V74C306 22 229 22 229 74V114Z" fill="#fff"/>
+<path d="M221 67C223 8 312 9 314 67" stroke-width="15"/><path d="M221 67C223 8 312 9 314 67" stroke="#4db2ff" stroke-width="9"/>
+<path d="M218 92q-18 1-17 28q2 24 20 20M316 92q20 1 18 28q-2 24-20 20" fill="#ffdd50"/>
+<rect x="215" y="86" width="20" height="61" rx="9" fill="#fff"/><rect x="300" y="86" width="20" height="61" rx="9" fill="#fff"/>
+<path d="M222 94v28M312 96v33" stroke="#70c7ff" stroke-width="5"/>
+</g>
+<path d="M34 64L20 52M48 54L39 38M28 83L12 78" stroke="#ff7745" stroke-width="5"/>
+<use href="#spark" x="150" y="26"/><use href="#spark" x="325" y="165"/>
+<path d="M77 31l6-7 6 7 9-10 6 7" stroke="#2685d2"/>
+</g></symbol>
+<symbol id="sheet" viewBox="0 0 360 223">
+<g stroke="#174d99" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M34 131Q13 63 104 43T260 54Q345 84 313 153T144 199Q56 197 34 131Z" stroke="none" fill="#ffed97"/>
+<ellipse cx="183" cy="184" rx="110" ry="22" fill="url(#grain)" stroke="none"/>
+<g transform="rotate(8 174 105)">
+<rect x="89" y="25" width="165" height="177" rx="11" fill="#ff7643"/>
+<rect x="84" y="19" width="165" height="177" rx="11" fill="#62c1ff"/>
+<path d="M97 34H235V153L211 180H97Z" fill="#fffef6"/>
+<path d="M211 180V154H235" fill="#b9dfff"/>
+<path d="M126 42l4-21h21q3-22 21-16q10 3 10 16h21l4 21Z" fill="#ffcf33"/>
+<circle cx="166" cy="16" r="4" fill="white"/>
+<path d="M113 57H164M113 63H144" stroke-width="3.5"/>
+<g fill="#fff" stroke-width="2.6">
+<path id="recordline" d="M115 79h12v11h-12z M139 79h12v11h-12z M163 79h12v11h-12z M187 79h12v11h-12z"/>
+<use href="#recordline" y="24"/><use href="#recordline" y="48"/>
+</g>
+<g fill="#074fa4" stroke="none"><rect x="138" y="79" width="14" height="11"/><rect x="187" y="103" width="12" height="11"/><rect x="115" y="127" width="12" height="11"/></g>
+<path d="M115 154h63M115 162h45" stroke="#82bbee"/>
+<path d="M186 60Q192 61 195 69L216 48" stroke="#ff6839" stroke-width="5"/>
+</g>
+<g transform="translate(277 109) rotate(35)">
+<path d="M-13-59V63L0 92L13 63V-59Z" fill="#ffda40"/>
+<path d="M-13 63l7-4 6 5 6-5 7 4L0 92Z" fill="#fff3c9"/>
+<path d="M-4 82H4L0 92Z" fill="#174d99"/>
+<path d="M-13-60V-74Q-13-80-7-80H7Q13-80 13-74V-60Z" fill="#ff825c"/>
+<path d="M-13-60H13V-47H-13Z" fill="#fff"/>
+<path d="M-6-45V54" stroke="white"/><path d="M6-45V54" stroke="#ff953e"/>
+</g>
+<use href="#spark" x="50" y="115"/><use href="#spark" x="278" y="42"/>
+<path d="M295 154l18 6M303 137l20 1M288 169l9 11" stroke="#ff7342" stroke-width="5"/>
+<path d="M55 51L36 35M72 43L63 22" stroke="#3d9ade" stroke-width="4"/>
+</g></symbol>
+</defs></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="library" aria-hidden="true"><defs>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#185895" opacity=".45"/></pattern>
+<symbol id="plane" viewBox="0 0 245 100">
+ <path d="M5 71C53 121 111 40 75 42C40 43 76 115 157 53" fill="none" stroke="#328fda" stroke-width="2.5" stroke-dasharray="6 7" stroke-linecap="round"/>
+ <g stroke="#135393" stroke-width="2.7" stroke-linejoin="round"><path fill="#fff" d="M139 28L239 5L192 79L176 51Z"/><path fill="#84d2ff" d="M163 43L239 5L176 51L169 73Z"/><path fill="#296ec0" d="M169 73L176 51L183 62Z"/></g>
+</symbol>
+<symbol id="terms" viewBox="0 0 230 180">
+ <path fill="#ffd4a4" d="M14 95Q4 41 87 31T212 67Q235 144 147 160T14 95"/><ellipse fill="url(#dots)" cx="106" cy="149" rx="80" ry="14"/>
+ <g stroke="#944720" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none">
+ <g transform="rotate(-12 104 90)">
+ <path d="M50 39H145L164 60V150H53Q38 150 38 135V52Q38 39 50 39Z" fill="#ff8936"/>
+ <path d="M48 128H161V145H48Q33 136 48 128Z" fill="#fffdfa"/><path d="M55 137H151" stroke="#fcb479" stroke-width="2"/>
+ <path d="M38 133V36Q38 25 50 25H161V126H51Q40 126 38 133Z" fill="#ff9b40"/>
+ <path fill="#ff6f24" d="M38 133V36Q38 25 50 25H57V126H51Q40 126 38 133Z"/>
+ <path d="M39 44H56M39 52H56M39 102H56M39 110H56" stroke="#fff7bc"/>
+ <rect x="70" y="42" width="77" height="55" rx="5" fill="#fffbe4"/>
+ <path d="M82 81L93 55L104 81M86 73H100M128 81V64M127 72C125 55 108 63 111 75Q115 87 127 76" stroke-width="4"/>
+ <path d="M73 110H115" stroke="#fff6b9" stroke-width="4"/>
+ <path fill="#44c59b" d="M81 135V163L93 155L103 163V135Z"/>
+ </g>
+ <g transform="rotate(14 170 117)"><circle cx="170" cy="117" r="38" fill="#ffa12d"/><circle cx="166" cy="114" r="36" fill="#ffda39"/><circle cx="166" cy="114" r="28" stroke="#f29b15" fill="#ffe661"/>
+ <path d="M176 103Q173 98 165 99C151 99 150 112 165 114S181 130 166 130Q159 130 154 126M166 94V135" stroke-width="4"/></g>
+ <path d="M181 43l9-13m0 22 16-6M22 74l-13-8" stroke="#fa7422" stroke-width="4"/>
+ </g><use href="#spark" x="34" y="33"/><use href="#spark" x="208" y="82"/>
+</symbol>
+<symbol id="reading" viewBox="0 0 230 180">
+ <path fill="#b8f1d3" d="M10 101Q3 24 107 26T218 95Q213 152 130 157T10 101"/><ellipse fill="url(#dots)" cx="100" cy="149" rx="84" ry="15"/>
+ <g fill="none" stroke="#136453" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <g transform="rotate(8 110 95)">
+ <path fill="#28be8a" d="M14 57Q70 47 108 70Q138 48 204 54L204 143Q144 135 108 157Q66 137 14 147Z"/>
+ <path fill="#d0ffe2" d="M21 51Q70 45 108 70Q135 48 197 48L197 135Q144 129 108 149Q68 131 21 139Z"/>
+ <path fill="#fffefa" d="M26 35Q77 28 108 55Q134 28 190 34V126Q137 121 108 146Q76 121 26 128Z"/>
+ <path d="M108 55V145M40 55Q68 53 89 66" stroke-width="4"/><path d="M41 71Q68 69 91 82M41 83Q68 81 91 94M41 95Q66 93 78 100M41 108Q68 105 91 118M125 113L175 102" stroke="#79bda4"/>
+ <path d="M40 86Q65 81 87 95" stroke="#ffdc48" stroke-width="8" opacity=".64"/>
+ <path fill="#ff7957" d="M43 129V153L53 147L63 154V129"/>
+ </g>
+ <g transform="rotate(-37 152 72)">
+ <rect x="145" y="105" width="15" height="26" fill="#fff"/><rect x="141" y="120" width="23" height="58" rx="9" fill="#ffcc2c"/>
+ <circle cx="152" cy="69" r="46" fill="#32c594"/><circle cx="152" cy="69" r="38" fill="#e2fbff"/>
+ <path d="M131 54L128 81L149 69M131 71L141 63M166 53L179 68M172 60Q158 52 157 66T176 64" stroke-width="4"/>
+ <path d="M166 40Q183 48 183 66M150 98L155 97M147 132V159" stroke="white" stroke-width="5"/>
+ </g><path d="M88 29L82 13M76 36L61 26M194 37L208 27" stroke="#19b883" stroke-width="4"/></g>
+ <use href="#spark" x="17" y="93"/><use href="#spark" x="206" y="63"/>
+</symbol>
+<symbol id="translation" viewBox="0 0 230 180">
+ <ellipse fill="#ffc9c1" cx="117" cy="97" rx="108" ry="63"/><ellipse fill="url(#dots)" cx="112" cy="148" rx="83" ry="15"/>
+ <g fill="none" stroke="#963f42" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.1">
+ <g transform="rotate(-10 75 68)"><path d="M41 32H115Q128 32 128 46V99Q128 115 113 115H65L38 134L43 115Q23 115 23 99V50Q24 32 41 32Z" fill="#fb675c"/>
+ <path d="M36 25H110Q123 25 123 39V92Q123 108 108 108H60L33 127L38 108Q18 108 18 92V43Q19 25 36 25Z" fill="#fffdf5"/>
+ <path d="M49 89L69 45H73L91 89M56 75H85" stroke="#fa5e4f" stroke-width="8"/></g>
+ <g transform="rotate(9 159 113)">
+ <path d="M119 68H195Q211 68 211 84V132Q211 147 196 147L203 165L177 148H119Q102 148 102 131V85Q102 68 119 68" fill="#ed5f5d"/>
+ <path d="M115 62H191Q207 62 207 78V126Q207 141 192 141L199 159L173 142H115Q98 142 98 125V79Q98 62 115 62" fill="#ff8e7f"/>
+ <path d="M152 78L156 85M127 91H179M168 92Q162 115 130 126M137 97Q148 117 176 125" stroke="#fff" stroke-width="6"/></g>
+ <path d="M139 28Q168 18 183 46L169 43M183 46L186 32M87 151Q64 157 53 134L51 148M53 134L67 137" stroke="#235296" stroke-width="4"/>
+ <path d="M11 45L3 36M17 34L13 20M215 81L226 73" stroke="#ff6b56" stroke-width="4"/></g>
+ <use href="#spark" x="117" y="16"/><use href="#spark" x="20" y="143"/>
+</symbol>
+<symbol id="tea" viewBox="0 0 60 70">
+ <g stroke="#154b87" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5">
+ <path fill="#fff" d="M24 36L31 7L51 4L52 9L35 12L29 37Z"/><path fill="white" d="M9 21H50L44 65H16Z"/>
+ <path fill="#ffaf32" d="M11 31H49L44 65H16Z"/><circle cx="39" cy="44" r="11" fill="#fff797"/><path fill="none" stroke="#ffad29" d="M39 37V51M33 40L45 48M33 48L45 40"/>
+ <path stroke="white" d="M18 36L20 51"/><rect x="6" y="18" width="47" height="8" rx="3" fill="#ffe356"/><path fill="#54ce8e" d="M24 17Q6 21 6 5Q20 3 24 17Z"/></g>
+</symbol></defs></svg>
+
+<div class="desk">
+<header class="top">
+  <a class="logo" href="index.html" aria-label="复习清单首页"><svg aria-hidden="true"><use href="#fish"/></svg>英语期末复习</a>
+  <a class="portfolio" data-umami-event="portfolio" href="https://stonefish.work/" target="_blank" rel="noopener">我的作品集<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5H19V18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.8"/></svg></a>
+</header>
+<main>
+  <div class="hero">
+    <svg class="plane" aria-hidden="true"><use href="#plane"/></svg>
+    <h1>期末英语复习清单</h1>
+    <svg class="sun" aria-hidden="true"><use href="#sun"/></svg>
+    <svg class="wave" aria-hidden="true"><use href="#wave"/></svg>
+  </div>
+  <section class="cards" aria-label="复习题型"><article class="listening">
+   <a href="listening.html" data-umami-event="open-listening">
+     <span class="score"><strong>35</strong> 分</span>
+     <svg class="illustration" aria-hidden="true"><use href="#playbook"/></svg>
+     <h2>听力自习室</h2><span class="meta">48 篇　150 题</span>
+     <svg class="arrow" viewBox="0 0 48 22" aria-hidden="true"><path d="M3 12Q19 10 44 11M34 3L45 11L34 19" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   </a>
+   <label title="标记已复习"><input type="checkbox" id="done-listening" aria-label="听力自习室已复习"><span><svg aria-hidden="true"><use href="#tick"/></svg></span>01</label><i class="chapter" aria-hidden="true">Listening</i>
+ </article>
+<article class="terms">
+   <a href="terms.html" data-umami-event="open-terms">
+     <span class="score"><strong>15</strong> 分</span>
+     <svg class="illustration" aria-hidden="true"><use href="#terms"/></svg>
+     <h2>专业术语</h2><span class="meta">8 组　80 题</span>
+     <svg class="arrow" viewBox="0 0 48 22" aria-hidden="true"><path d="M3 12Q19 10 44 11M34 3L45 11L34 19" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   </a>
+   <label title="标记已复习"><input type="checkbox" id="done-terms" aria-label="专业术语已复习"><span><svg aria-hidden="true"><use href="#tick"/></svg></span>02</label><i class="chapter" aria-hidden="true">Terms</i>
+ </article>
+<article class="reading">
+   <a href="reading.html" data-umami-event="open-reading">
+     <span class="score"><strong>20</strong> 分</span>
+     <svg class="illustration" aria-hidden="true"><use href="#reading"/></svg>
+     <h2>阅读理解</h2><span class="meta">18 篇　90 题</span>
+     <svg class="arrow" viewBox="0 0 48 22" aria-hidden="true"><path d="M3 12Q19 10 44 11M34 3L45 11L34 19" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   </a>
+   <label title="标记已复习"><input type="checkbox" id="done-reading" aria-label="阅读理解已复习"><span><svg aria-hidden="true"><use href="#tick"/></svg></span>03</label><i class="chapter" aria-hidden="true">Reading</i>
+ </article>
+<article class="translation">
+   <a href="translation.html" data-umami-event="open-translation">
+     <span class="score"><strong>15</strong> 分</span>
+     <svg class="illustration" aria-hidden="true"><use href="#translation"/></svg>
+     <h2>翻译专项</h2><span class="meta">8 篇　87 段</span>
+     <svg class="arrow" viewBox="0 0 48 22" aria-hidden="true"><path d="M3 12Q19 10 44 11M34 3L45 11L34 19" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   </a>
+   <label title="标记已复习"><input type="checkbox" id="done-translation" aria-label="翻译专项已复习"><span><svg aria-hidden="true"><use href="#tick"/></svg></span>04</label><i class="chapter" aria-hidden="true">Translation</i>
+ </article>
+<article class="writing">
+   <a href="writing.html" data-umami-event="open-writing">
+     <span class="score"><strong>15</strong> 分</span>
+     <svg class="illustration" aria-hidden="true"><use href="#sheet"/></svg>
+     <h2>作文专项</h2><span class="meta">10 题＋1 补充</span>
+     <svg class="arrow" viewBox="0 0 48 22" aria-hidden="true"><path d="M3 12Q19 10 44 11M34 3L45 11L34 19" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   </a>
+   <label title="标记已复习"><input type="checkbox" id="done-writing" aria-label="作文专项已复习"><span><svg aria-hidden="true"><use href="#tick"/></svg></span>05</label><i class="chapter" aria-hidden="true">Writing</i>
+ </article></section>
+</main>
+<footer>
+  <div class="progress"><svg aria-hidden="true"><use href="#tick"/></svg>已复习 <output aria-live="polite">0 / 5</output><span class="meter" aria-hidden="true"><i></i></span></div>
+  <button id="tip" data-umami-event="tip-open" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#tea"/></svg>请我喝杯柠檬茶</button>
+</footer>
+</div>
+<dialog aria-labelledby="thankyou">
+  <form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+  <svg aria-hidden="true"><use href="#tea"/></svg>
+  <h2 id="thankyou">谢谢你的柠檬茶！</h2>
+  <img width="625" height="620" alt="微信收款码" src="wechat.jpg">
+  <p>微信扫码打赏，金额随心</p>
+</dialog>
+<script>
+const dialog=document.querySelector('dialog');
+document.querySelector('#tip').onclick=()=>dialog.showModal();
+dialog.onclick=e=>{
+  if(e.target!==dialog)return;
+  const r=dialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+};
+const boxes=[...document.querySelectorAll('input')];
+function count(){
+ const n=boxes.filter(b=>b.checked).length;
+ document.querySelector('output').textContent=n+' / '+boxes.length;
+ document.querySelector('.meter i').style.width=(100*n/boxes.length)+'%';
+}
+function restore(){
+ for(const b of boxes)try{b.checked=localStorage.getItem('checklist:'+b.id)==='1'}catch{}
+ count();
+}
+for(const b of boxes)b.onchange=()=>{
+ try{localStorage.setItem('checklist:'+b.id,b.checked?'1':'0')}catch{}
+ count();
+};
+restore();
+addEventListener('pageshow',restore);
+addEventListener('storage',restore);
+</script>
+</body></html>
