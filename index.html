@@ -123,6 +123,19 @@ dialog p{font:16px Summer,sans-serif}dialog button{position:absolute;right:10px;
  footer{padding:8px 0 12px}
 }
 
+
+h1{-webkit-text-stroke:.042em currentColor;paint-order:stroke fill;letter-spacing:.045em;text-shadow:3px 4px white}
+.portfolio{position:relative;gap:7px;background:#fffef7;border:2px solid #164e85;border-radius:10px;padding:5px 15px 5px 48px;box-shadow:0 3px #164e85;transform:rotate(1.3deg);transition:transform .2s}
+.portfolio svg{position:absolute;width:44px;left:-3px;top:-3px;transform:rotate(-10deg);transition:transform .2s}
+.portfolio:hover{background:#fff6bf;transform:rotate(0);box-shadow:0 3px #164e85}
+.portfolio:hover svg{transform:rotate(-17deg) translateY(-3px)}
+@media(max-width:760px){
+ .portfolio{font-size:13px;padding:4px 10px 4px 34px;border-radius:8px}.portfolio svg{width:33px;top:0}
+ .hero{left:-4%}h1{font-size:min(8.8vw,50px)}
+ .progress{gap:4px}.meter{display:none}
+ #tip{padding:0 9px 0 2px;font-size:13px;gap:2px}
+}
+@media(max-width:360px){.progress svg{display:none}.progress{font-size:13px}output{font-size:15px}#tip svg{width:27px}}
 </style>
 <link rel="icon" href="fish.svg" type="image/svg+xml">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="5051e328-f1e5-4256-92c8-b26d43e7c329" data-domains="english.stonefish.work" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-fetch-credentials="omit" data-performance="false" data-errors="false"></script>
@@ -277,7 +290,7 @@ dialog p{font:16px Summer,sans-serif}dialog button{position:absolute;right:10px;
 <div class="desk">
 <header class="top">
   <a class="logo" href="index.html" aria-label="复习清单首页"><svg aria-hidden="true"><use href="#fish"/></svg>英语期末复习</a>
-  <a class="portfolio" data-umami-event="portfolio" href="https://stonefish.work/" target="_blank" rel="noopener">我的作品集<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5H19V18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.8"/></svg></a>
+  <a class="portfolio" data-umami-event="portfolio" href="https://stonefish.work/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 48 38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 31V6Q4 4 7 4H20L25 9H42V32H5Z" fill="#ffb442"/><path d="M10 30L8 10L34 4L40 27" fill="white"/><path d="M13 14L29 10M14 18L22 16"/><path d="M4 32L8 16H45L41 34H6Z" fill="#ffdc4f"/><path fill="#fffef5" d="M26 18L28 22L33 23L29 26L30 31L26 28L21 31L22 26L19 23L24 22Z"/></svg>我的作品集</a>
 </header>
 <main>
   <div class="hero">
@@ -334,14 +347,14 @@ dialog p{font:16px Summer,sans-serif}dialog button{position:absolute;right:10px;
 </main>
 <footer>
   <div class="progress"><svg aria-hidden="true"><use href="#tick"/></svg>已复习 <output aria-live="polite">0 / 5</output><span class="meter" aria-hidden="true"><i></i></span></div>
-  <button id="tip" data-umami-event="tip-open" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#tea"/></svg>请我喝杯柠檬茶</button>
+  <button id="tip" data-umami-event="tip-open" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#tea"/></svg>帮到你了？请我喝杯茶</button>
 </footer>
 </div>
 <dialog aria-labelledby="thankyou">
   <form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
   <svg aria-hidden="true"><use href="#tea"/></svg>
-  <h2 id="thankyou">谢谢你的柠檬茶！</h2>
-  <img width="625" height="620" alt="微信收款码" src="wechat.jpg">
+  <h2 id="thankyou">谢谢你请我喝茶！</h2>
+  <img width="621" height="626" alt="微信收款码" src="wechat-20261229.png">
   <p>微信扫码打赏，金额随心</p>
 </dialog>
 <script>
