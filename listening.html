@@ -182,7 +182,15 @@ button:hover:not(:disabled){color:#0573c6}
 .examfoot button:first-child{margin-right:auto}
 .examfoot .forward{background:#ffdf54;padding:6px 14px;border-radius:4px}
 .examfoot button:disabled{opacity:.54}
-.paperhead .stats{font-size:14px;font-weight:600;color:#145696}
+.testpaper .paperhead{padding-block:7px}
+.testpaper .shuffle{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 12px;min-height:34px;white-space:nowrap;font:600 14px var(--sans);color:#104e8f;background:#dcf3ff;border:1px solid #86bde8;box-shadow:0 2px #83b6e0;border-radius:6px}
+.shuffle svg{width:18px;height:18px}
+.shuffle:hover{background:#c3eaff}
+.shuffle:active{transform:translateY(2px);box-shadow:none}
+@media(prefers-reduced-motion:no-preference){
+ .testgrid.shuffled .choice span{animation:reshuffle .23s ease-out}
+ @keyframes reshuffle{from{opacity:.4;transform:translateY(4px)}}
+}
 dialog{border:1px solid #96c5e8;max-height:87dvh;background-color:var(--paper);background-image:var(--grid);background-size:22px 22px;color:var(--navy);box-shadow:var(--shade);border-radius:10px;padding:18px 26px;width:min(725px,94vw)}
 dialog::backdrop{background:#1149726b}
 dialog h2{color:#134f9c;font-size:20px}
@@ -244,8 +252,9 @@ dialog h2{color:#134f9c;font-size:20px}
 .navbtn{position:static;transform:none;height:43px;width:auto;flex:1;border-radius:5px;gap:10px;font-size:16px}
 .navbtn span{display:inline;font:600 15px var(--sans)}
 .sheetpage{flex:none}.under{display:none}
-.testgrid{display:block}.testpaper .paperhead{flex-wrap:wrap;gap:8px}
-.testpaper .paperhead h2{font-size:18px}.stats{white-space:nowrap}
+.testgrid{display:block}.testpaper .paperhead{gap:6px;padding-inline:10px}
+.testpaper .paperhead h2{font-size:clamp(15px,4.5vw,18px)}
+.testpaper .shuffle{font-size:13px;gap:4px;padding:0 7px}
 .examfoot{padding:10px 12px 0;gap:8px 13px}.examfoot .forward{display:none}
 .quizflow{padding:0 13px}
 dialog{padding:14px}
@@ -284,8 +293,7 @@ dialog{padding:14px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .choice:disabled:not(.yes,.no){color:var(--navy)}
 .rowopt.cn.rightanswer{font-weight:700}
-@media(max-width:1150px){.grand{display:block}}
-@media(max-width:790px){.qpair .cell.cn{order:1}.paperhead .stats{font-size:13px}.grand{display:inline;white-space:normal}.testpaper .stats{white-space:normal}.study .cap .hint{display:block}.study .cap i{display:none}}
+@media(max-width:790px){.qpair .cell.cn{order:1}.study .cap .hint{display:block}.study .cap i{display:none}}
 @media(max-width:375px){.actions{font-size:12px;gap:5px}.actions button{padding:0 7px}.heading{gap:3px}.heading h1{gap:3px}.heading .route{gap:3px}.heading .route span,.heading .route b{font-size:11px}}
 @font-face{
  font-family:"Listening JinBuTi";
@@ -300,7 +308,7 @@ dialog{padding:14px}
 .ltitle p,.mode p,.homefoot .minor,.homefoot>span:last-child,.front>.foot,
 .actions button,.paperhead p,.paperhead .mini,.pencil,.cap .hint,.cap .zoom,
 .catalog-note,.indexitem>span,.indexitem small,#shelf .minor,
-.paperhead .stats,.testitem output,.examfoot button:not(.forward){
+.testitem output,.examfoot button:not(.forward){
  font-family:"Listening JinBuTi",var(--sans);
 }
 .ltitle h1{letter-spacing:.055em;padding-left:.055em}
@@ -614,19 +622,30 @@ function mark(){
  button.classList.toggle('known',ok);button.setAttribute('aria-pressed',ok);
  button.innerHTML=ok?icon('tick')+'已背完':'标为已背';
 }
+// Map each visible slot to its original letter. The saved answer and study view always use the original.
+const letters='ABCD',orders=new WeakMap();
+const optionOrder=q=>orders.get(q)||letters;
+function shuffleOptions(q){
+ const previous=optionOrder(q),next=[...previous];
+ for(let i=next.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));
+  [next[i],next[j]]=[next[j],next[i]];
+ }
+ if(next.join('')===previous)next.push(next.shift());
+ orders.set(q,next.join(''));
+}
 function quizItem(g,q){
- const a=state.attempt[idFor(g,q)],correct=a===q.a;
- return '<section class="testitem" data-q="'+q.k+'"><h3><span class="qnum">'+pad(q.k)+'</span><output class="'+(correct?'yes':'no')+'">'+(a?(correct?'✓ 正确':'× 错误　正确答案 '+q.a):'')+'</output></h3>'+q.o.map((o,i)=>{
-  const l='ABCD'[i],yes=a&&l===q.a,no=l===a&&!correct;
+ const a=state.attempt[idFor(g,q)],correct=a===q.a,order=optionOrder(q);
+ const answer=letters[order.indexOf(q.a)];
+ return '<section class="testitem" data-q="'+q.k+'"><h3><span class="qnum">'+pad(q.k)+'</span><output class="'+(correct?'yes':'no')+'">'+(a?(correct?'✓ 正确':'× 错误　正确答案 '+answer):'')+'</output></h3>'+[...order].map((original,i)=>{
+  const l=letters[i],yes=a&&original===q.a,no=original===a&&!correct;
+  const o=q.o[letters.indexOf(original)];
   return '<button class="choice'+(yes?' yes':no?' no':'')+'" data-go="choose" data-i="'+q.k+'" data-letter="'+l+'" '+(a?'disabled':'')+'><b>'+l+'</b><span lang="en">'+esc(o)+'</span>'+(yes?icon('tick'):no?'✕':'')+'</button>';
  }).join('')+'</section>';
 }
-function score(g){
- const sc=summary([g]),all=summary(bank);
- return '本篇 '+sc.hit+' 对 / '+(sc.total-sc.hit)+' 错　'+(sc.total<g.qs.length?'待答 '+(g.qs.length-sc.total)+' 题':'已答完')+'<span class="grand">　全书已答 '+all.total+'/150 · 答对 '+all.hit+'</span>';
-}
+const shuffleButton='<button class="shuffle" data-go="shuffle" title="分别打乱本篇每道题的选项"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3"><path d="M3 6h2c5 0 8 12 13 12h3m-3-3 3 3-3 3M3 18h2q2 0 4-3m6-7q1-2 4-2h2m-3-3 3 3-3 3"/></svg>打乱选项</button>';
 function quiz(g){
- return '<div class="page sheetpage testpaper"><div class="paperhead"><h2>Choose the best answer.</h2><div class="stats" aria-live="polite">'+score(g)+'</div></div><div class="quizflow"><div class="testgrid">'+g.qs.map(q=>quizItem(g,q)).join('')+'</div></div><div class="examfoot"><button data-go="redo" '+(!summary([g]).total?'disabled':'')+'>↻ 重做本篇</button><button data-go="switch">回看本篇原文</button><button class="forward" data-go="'+(idx<47?'next':'home')+'">'+(idx<47?'下一篇 →':'返回首页')+'</button></div></div>';
+ return '<div class="page sheetpage testpaper"><div class="paperhead"><h2>Choose the best answer.</h2>'+shuffleButton+'</div><div class="quizflow"><div class="testgrid">'+g.qs.map(q=>quizItem(g,q)).join('')+'</div></div><div class="examfoot"><button data-go="redo" '+(!summary([g]).total?'disabled':'')+'>↻ 重做本篇</button><button data-go="switch">回看本篇原文</button><button class="forward" data-go="'+(idx<47?'next':'home')+'">'+(idx<47?'下一篇 →':'返回首页')+'</button></div></div>';
 }
 function render(m,to=0){
  if(shelf.open)shelf.close();
@@ -691,13 +710,19 @@ document.addEventListener('click',e=>{
    if(active)s.dataset.max=i;else delete s.dataset.max;
    s.querySelectorAll('.zoom').forEach(x=>x.textContent=x===b&&active?'还原 ↕':'展开 ↕');break;
   }
+  case 'shuffle':{
+   g.qs.forEach(shuffleOptions);
+   const grid=app.querySelector('.testgrid');
+   grid.classList.add('shuffled');
+   grid.innerHTML=g.qs.map(q=>quizItem(g,q)).join('');
+   break;
+  }
   case 'choose':{
    const q=g.qs.find(q=>q.k===i),key=idFor(g,q);
    if(state.attempt[key])return;
-   state.attempt[key]=b.dataset.letter;save();
+   state.attempt[key]=optionOrder(q)[letters.indexOf(b.dataset.letter)];save();
    const item=b.closest('.testitem');
    item.outerHTML=quizItem(g,q);
-   app.querySelector('.stats').innerHTML=score(g);
    app.querySelector('[data-go=redo]').disabled=false;
    break;
   }
