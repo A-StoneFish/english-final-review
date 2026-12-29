@@ -136,6 +136,10 @@ h1{-webkit-text-stroke:.042em currentColor;paint-order:stroke fill;letter-spacin
  #tip{padding:0 9px 0 2px;font-size:13px;gap:2px}
 }
 @media(max-width:360px){.progress svg{display:none}.progress{font-size:13px}output{font-size:15px}#tip svg{width:27px}}
+#tip svg{width:37px;height:31px;transform:rotate(-8deg);margin:0 3px}
+dialog>svg{width:62px;height:44px;transform:rotate(-8deg)}
+dialog h2{font-size:clamp(16px,5.25vw,21px)}
+@media(max-width:760px){#tip svg{width:30px}}
 </style>
 <link rel="icon" href="fish.svg" type="image/svg+xml">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="5051e328-f1e5-4256-92c8-b26d43e7c329" data-domains="english.stonefish.work" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-fetch-credentials="omit" data-performance="false" data-errors="false"></script>
@@ -347,13 +351,13 @@ h1{-webkit-text-stroke:.042em currentColor;paint-order:stroke fill;letter-spacin
 </main>
 <footer>
   <div class="progress"><svg aria-hidden="true"><use href="#tick"/></svg>已复习 <output aria-live="polite">0 / 5</output><span class="meter" aria-hidden="true"><i></i></span></div>
-  <button id="tip" data-umami-event="tip-open" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#tea"/></svg>帮到你了？请我喝杯茶</button>
+  <button id="tip" data-umami-event="tip-open" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#fish"/></svg>小鱼的打赏箱</button>
 </footer>
 </div>
 <dialog aria-labelledby="thankyou">
   <form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
-  <svg aria-hidden="true"><use href="#tea"/></svg>
-  <h2 id="thankyou">谢谢你请我喝茶！</h2>
+  <svg aria-hidden="true"><use href="#fish"/></svg>
+  <h2 id="thankyou">谢谢你的心意，祝你期末顺利！</h2>
   <img width="621" height="626" alt="微信收款码" src="wechat-20261229.png">
   <p>微信扫码打赏，金额随心</p>
 </dialog>
