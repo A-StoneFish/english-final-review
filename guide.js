@@ -24,25 +24,28 @@
  *{box-sizing:border-box}
  .spot{position:absolute;border-radius:18px;box-shadow:0 0 0 3px white,0 0 0 6px #07894c,0 0 0 8px white,0 0 22px 7px #ffef9390,0 0 0 150vmax #0b284f9e;pointer-events:none}
  aside{position:absolute;pointer-events:auto;color:#123e77;font:600 14px/1.3 'Microsoft Yahei',sans-serif;width:min(286px,92vw);background:#fffef7 radial-gradient(#82b8d63a 1px,transparent 1px) 0 0/13px 13px;border:3px solid ${color};border-radius:15px;padding:9px 12px 11px;box-shadow:0 3px ${color},0 8px 22px #08244140}
- .ink{display:block;width:100%;height:43px}
- .bar{display:flex;gap:8px;align-items:center;margin-top:7px}
- button{color:inherit;cursor:pointer;font:inherit;line-height:30px;padding:0 9px;border:0;background:none;border-radius:8px}
- button:hover{background:#ffefaa}button:focus-visible{outline:2px dashed #126b9c}
- .next{background:#ffe46b;box-shadow:0 2px #d9a71d}.close{padding:0 4px}.prev{padding:0 5px}
- button:disabled{opacity:.35;cursor:default}
- strong{margin-right:auto;font:italic bold 15px Georgia,serif}
+ .ink{position:relative;display:grid;place-items:center;margin:3px auto 0;height:36px;width:max-content;max-width:100%;font:normal 23px/1.35 GuideTitle,"Microsoft Yahei",sans-serif;color:#115348;isolation:isolate;white-space:nowrap}
+ .ink:after{content:"";position:absolute;inset:65% -3px 14%;background:#ffeb87;transform:rotate(-1.5deg);z-index:-1}
+ .ink.long{font-size:clamp(17px,5vw,19px)}
+ .bar{display:grid;grid-template-columns:1fr 1.24fr;gap:12px;margin:11px 2px 3px}
+ button{display:flex;align-items:center;justify-content:center;gap:8px;color:inherit;cursor:pointer;font:inherit;height:35px;padding:0 6px;border:0;border-radius:8px;transition:transform .15s;white-space:nowrap}
+ button:hover{transform:translateY(-1px)}button:active{transform:translateY(2px)}button:focus-visible{outline:2px dashed #126b9c;outline-offset:3px}
+ .close{color:white;background:#166ac2;box-shadow:0 3px #104789}
+ .next{background:#ffdd4c;box-shadow:0 3px #e5a424}
+ .bar{font:normal 16px/1 GuideTitle,"Microsoft Yahei",sans-serif}
+ strong{font:inherit;font-size:15px}
  .tail{position:absolute;width:20px;height:20px;background:#fffef7;border:solid ${color};border-width:3px 0 0 3px;rotate:45deg;top:-11px}
  .above .tail{top:auto;bottom:-11px;rotate:225deg}
  @media(max-height:440px){aside{padding:3px 9px 5px}.ink{height:29px}.bar{margin-top:2px}}
  </style>
  <div class="spot"></div>
- <aside role="dialog" aria-label="${title}指南"><i class="tail"></i>
- <svg class="ink" role="img" aria-live="polite"></svg>
- <div class="bar"><button class="close" aria-label="关闭指南">× 关闭</button><strong></strong><button class="prev">上一步</button><button class="next">下一步</button></div>
+ <aside role="dialog" tabindex="-1" style="outline:none" aria-label="${title}指南"><i class="tail"></i>
+ <h2 class="ink" aria-live="polite"></h2>
+ <div class="bar"><button class="close">跳过教程</button><button class="next"><span>下一步</span><strong></strong></button></div>
  </aside>`;
  const q=s=>view.querySelector(s),note=q('aside'),spot=q('.spot'),ink=q('.ink');
- const labels=document.getElementById('guide-labels').content.querySelectorAll('svg');
- // Each index refers to the hand-lettered group in the corresponding original SVG.
+ const labels=JSON.parse(document.getElementById('guide-labels').textContent);
+ // Each index refers to the corresponding title in the supplied guide.
  const plan={
   listening:[[0,'.memory-button'],[2,'.qnum'],[3,'.rowopt.cn.rightanswer,.rowopt.cn,.stem.cn'],[4,'.ref'],[1,'[data-go=know]']],
   terms:[[0,'#citrus-terms .tabs'],[2,'[data-act=pick]:not(.here)'],[1,'[data-act=mask]'],[3,'#citrus-terms .memory']],
@@ -88,15 +91,12 @@
   const [idx,selectors]=steps[i];target=find(selectors);
   if(!target)return show(i+1);
   target.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
-  const art=labels[idx];
-  ink.replaceChildren(art.querySelector('g').cloneNode(true));
-  const b=ink.firstElementChild.getBBox();
-  ink.setAttribute('viewBox',[b.x-9,b.y-9,b.width+18,b.height+18].join(' '));
-  ink.setAttribute('aria-label',art.querySelector('title').textContent);
-  q('strong').textContent=(i+1)+' / '+steps.length;
-  q('.prev').disabled=i===0;
-  q('.next').textContent=i===steps.length-1?'完成':'下一步';
-  layout();q('.next').focus({preventScroll:true});
+  ink.textContent=labels[idx];
+  ink.classList.toggle('long',labels[idx].length>9);
+  q('.next strong').textContent=(i+1)+'/'+steps.length;
+  q('.next span').textContent=i===steps.length-1?'完成':'下一步';
+  layout();
+  if(!view.activeElement)note.focus({preventScroll:true});
  }
  function finish(restore=true){
   if(!layer.isConnected)return;
@@ -120,7 +120,6 @@
  function keyboard(e){
   if(e.key==='Escape'){e.preventDefault();finish()}
   if(e.key==='ArrowRight')show(at+1);
-  if(e.key==='ArrowLeft'&&at)show(at-1);
   if(e.key==='Tab'){
    const buttons=[...view.querySelectorAll('button:enabled')];
    const next=(buttons.indexOf(view.activeElement)+(e.shiftKey?-1:1)+buttons.length)%buttons.length;
@@ -138,7 +137,7 @@
   addEventListener('click',outside,true);
   show(0)
  }
- help.onclick=open;q('.close').onclick=()=>finish();q('.next').onclick=()=>show(at+1);q('.prev').onclick=()=>show(at-1);
+ help.onclick=open;q('.close').onclick=()=>finish();q('.next').onclick=()=>show(at+1);
  function mount(){
   const link=document.querySelector('.home-link');
   if(!link||link.closest('.guide-tools'))return;
