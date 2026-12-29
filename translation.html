@@ -367,7 +367,7 @@ const press=on=>'aria-pressed="'+!!on+'"';
 const disabled=flag=>flag?'disabled':'';
 const no=()=>writing?'题':'篇';
 const narrow=matchMedia('(max-width:760px)');
-let expanded=!narrow.matches&&current().no==1;
+let expanded=true;
 const hideChinese=()=>get('hide',narrow.matches);
 $('#eng').textContent=nameEN;
 function dialog(title,html,action='',type=''){
@@ -477,7 +477,7 @@ function choose(i,n){
  const change=i!==ix;
  if(change){ix=i;set('index',i)}
  if(n!==undefined){positions[ix]=n;set('places',positions)}
- if(writing&&(change||n!==undefined))expanded=!narrow.matches&&current().no==1;
+ if(writing&&change)expanded=true;
  render();
 }
 function move(d){
