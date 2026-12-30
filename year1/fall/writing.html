@@ -1,0 +1,214 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>大一上 · 作文专项</title><link rel="icon" href="/fish.svg"><script>(function enter(grade,details,attrs){
+ const key='english:chosen-semester';
+ const path=location.pathname.replace(/index\.html$/,'');
+ if(grade){
+   const nav=performance.getEntriesByType('navigation')[0]?.type;
+   const internal=document.referrer.startsWith(location.origin+'/') &&
+     (document.referrer.startsWith(location.origin+grade) || new URL(document.referrer).pathname==='/');
+   let selected=false;
+   try{selected=sessionStorage.getItem(key)===grade}catch{}
+   if(!internal && !(selected && (nav==='reload'||nav==='back_forward'))){
+     document.documentElement.hidden=true;
+     location.replace('/#'+path);
+     return;
+   }
+   if(path!==location.pathname)history.replaceState(null,'',path+location.search+location.hash);
+ }else{
+   const target=location.hash.slice(1);
+   if(path!==location.pathname || location.hash)history.replaceState(null,'',path+location.search);
+   document.addEventListener('DOMContentLoaded',()=>{
+     for(const link of document.querySelectorAll('.book')){
+       const dir=link.pathname;
+       if(details.includes(target) && target.startsWith(dir))link.href=target;
+       link.addEventListener('click',()=>{try{sessionStorage.setItem(key,dir)}catch{}});
+     }
+   });
+ }
+ const tag=document.createElement('script');
+ for(const [k,v] of Object.entries(attrs))tag.setAttribute(k,v);
+ document.head.appendChild(tag);
+})("/year1/fall/",[],{"src":"https://cloud.umami.is/script.js","data-website-id":"5051e328-f1e5-4256-92c8-b26d43e7c329","data-domains":"english.stonefish.work","data-exclude-search":"true","data-exclude-hash":"true","data-do-not-track":"true","data-fetch-credentials":"omit","data-performance":"false","data-errors":"false"});</script><link rel="stylesheet" href="fresh.css"><style>.topic-page{background-color:#fff5cb;--ink:#174674;--a:#ffe26a;font:16px/1.6 ExamText,sans-serif}
+.topic-page .desk{width:min(92%,1090px)}
+.topic-page .top{justify-content:flex-start;gap:12px;padding-top:14px}
+.topic-page .top i{font:italic bold 18px Georgia;color:#935116;border-left:1px solid #efbd55;padding-left:12px}
+.topic-page .switch{border:2px solid;border-radius:18px;padding:3px 13px;box-shadow:0 2px;background:#fffdf5}
+.topic-page .switch:hover{background:#ffe679}
+.topic-page main{margin-block:auto;padding-block:16px 26px}
+.topic-head{display:flex;align-items:center;gap:14px;margin:0 0 22px}
+.topic-head svg{width:clamp(84px,9vw,122px);aspect-ratio:1.45;flex:none;transform:rotate(-8deg)}
+.topic-page h1{position:relative;isolation:isolate;width:max-content;font:clamp(29px,3vw,40px)/1.35 Summer,sans-serif;transform:none;letter-spacing:.025em}
+.topic-head p{margin-top:7px;color:#284d6f;text-wrap:pretty}
+.topic-head strong{font-weight:600;color:#9c4314;white-space:nowrap}
+.topic-page ul{margin:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,24px);padding:0}
+.topic-campus{--tone:#63bdff;--deep:#155597;--light:#dbf2ff}
+.topic-friends{--tone:#ff9e58;--deep:#994122;--light:#ffebd7}
+.topic-lantern{--tone:#ff9288;--deep:#a4363c;--light:#ffe3df}
+.topic-cinema{--tone:#bc9eff;--deep:#59399c;--light:#eee1ff}
+.topic-language{--tone:#66d4aa;--deep:#0a6550;--light:#d5fbeb}
+.topic-bowl{--tone:#ffcc3c;--deep:#8c4a10;--light:#fff0aa}
+.topic-page li{display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;padding:13px 8px 15px;border:3px solid var(--tone);border-radius:14px;background:#fffef7 radial-gradient(#c0d6ec66 1px,transparent 1px) 0 0/15px 15px;box-shadow:0 4px var(--tone),0 9px 12px #5e512012}
+.topic-page li em{position:absolute;top:10px;left:12px;color:var(--deep);font:italic bold 15px Georgia;z-index:1}
+.topic-page li svg{height:clamp(88px,15.5vh,165px);width:64%;margin:3px 0 6px;transition:transform .23s;filter:drop-shadow(0 4px var(--light))}
+.topic-page li:hover svg{transform:rotate(-6deg) translateY(-4px)}
+.topic-page li h2{--a:var(--light);color:var(--deep);font:600 clamp(18px,1.7vw,24px)/1.45 ExamText,sans-serif}
+.topic-page li p{font:italic 17px/1.45 Georgia;color:#305071;margin-top:4px;text-align:center}
+.topic-page dialog{--a:#ffe477;padding:22px 16px}
+.topic-page nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.topic-page nav a{border-radius:8px;padding:9px;background:var(--a);color:var(--ink);font:18px Summer}
+.topic-page nav a:last-child{grid-column:span 2}
+.topic-page nav a:hover,.topic-page nav [aria-current]{outline:2px solid}
+@media(max-width:760px){
+ .topic-page .top i{display:none}.topic-page .top{padding-top:9px}.topic-page .switch{font-size:14px}.topic-page .desk{width:min(93%,510px)}
+ .topic-page ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+ .topic-page li{padding:20px 3px 8px;border-radius:11px}
+ .topic-head{position:relative;margin-bottom:14px}
+ .topic-page h1{font-size:25px}.topic-head p{font-size:14px;margin-top:6px}.topic-head svg{position:absolute;top:-5px;width:60px;left:120px}
+ .topic-page li em{font-size:12px;top:7px;left:8px}
+ .topic-page li svg{height:clamp(57px,10svh,102px);width:82%;margin:0 0 2px}
+ .topic-page li h2{font-size:17px}.topic-page li p{font-size:clamp(12px,3.35vw,15px);margin-top:2px;line-height:1.2}
+}
+@media(prefers-reduced-motion:reduce){.topic-page li:hover svg{transform:none}}
+</style></head><body class="topic-page">
+   <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#1c67bc" opacity=".46"/></pattern>
+<pattern id="slots" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M2 0V6" stroke="#1556ae" stroke-width="2.4"/></pattern>
+<pattern id="tape" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(27)"><rect width="12" height="12" fill="#ffe05b"/><rect width="5" height="12" fill="#ffef9b"/></pattern>
+<g id="spark" stroke="#194fa0" fill="#ffdb35" stroke-width="2" stroke-linejoin="round"><path d="M0 -13Q1 0 9 0Q1 0 0 13Q-1 0 -9 0Q-1 0 0 -13"/></g>
+<symbol id="sun" viewBox="0 0 66 62">
+<g stroke-linecap="round" fill="none" stroke="#ffb020" stroke-width="4"><path d="M34 2v6M50 7l-4 5M60 18l-6 3M63 34l-6-1M55 49l-5-4M42 58l-2-6M25 59l2-6M11 51l5-5M3 36l6-1M4 21l6 2M17 7l4 5"/></g><circle cx="33" cy="31" r="19" fill="#ffda2b"/><g stroke="#17498a" fill="none" stroke-width="2.3" stroke-linecap="round"><path d="M26 29v2M40 29v2M29 36q4 4 8-1"/></g><path stroke="#fb7d47" stroke-width="3" stroke-linecap="round" d="M20 34h3M43 34h3"/></symbol>
+<symbol id="fish" viewBox="0 0 64 46"><g stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="none" stroke-linecap="round"><path d="M14 21Q36 0 56 23Q37 43 14 21L3 32L5 12L14 21M33 13Q29 23 35 32"/><path d="M50 9l2-5M56 13l5-3M44 20v1"/></g></symbol>
+<symbol id="wave" viewBox="0 0 88 30"><path d="M3 9q8 7 16 0q8 7 16 0q8 7 16 0q8 7 16 0q8 7 16 0M19 20q8 7 16 0q8 7 16 0q8 7 16 0" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="tick" viewBox="0 0 32 26"><path d="M3 13Q8 16 12 23Q18 10 29 3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+<symbol id="playbook" viewBox="0 0 360 223">
+<g stroke="#174d99" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M40 123C24 65 96 27 173 41S336 53 329 127S220 215 104 199Q25 193 40 123" stroke="none" fill="#bdeaff"/>
+<path d="M61 179Q131 143 265 177Q305 192 233 201L105 205Z" stroke="none" fill="url(#grain)"/>
+<path d="M274 117C342 128 316 206 224 195C130 187 37 240 39 170Q41 150 69 151"/>
+<g transform="rotate(-8 155 128)">
+<rect x="65" y="46" width="40" height="19" rx="4" fill="#fff"/>
+<rect x="150" y="47" width="26" height="16" rx="3" fill="#ff7442"/>
+<path d="M182 60V48H234V60M208 48V59" fill="white"/>
+<rect x="58" y="64" width="198" height="123" rx="14" fill="#247cdf"/>
+<rect x="52" y="56" width="197" height="122" rx="13" fill="#ffda42"/>
+<rect x="62" y="67" width="145" height="99" rx="8" fill="#fffef5"/>
+<path fill="#65c3ff" d="M63 89H206V145H63Z" stroke-width="2"/>
+<path d="M64 139H205V145H64Z" fill="#ff7542" stroke="none"/>
+<rect x="77" y="99" width="114" height="35" rx="17" fill="#174c96"/>
+<rect x="107" y="109" width="53" height="15" rx="2" fill="#d8f1ff"/>
+<g fill="#fffef5" stroke-width="2"><circle cx="96" cy="116" r="14"/><circle cx="171" cy="116" r="14"/></g>
+<g stroke-width="4.5"><circle cx="96" cy="116" r="6"/><circle cx="171" cy="116" r="6"/></g>
+<path d="M74 78h26M106 78h7M163 77h31M95 165l4-11h73l4 11" stroke-width="2.4"/>
+<path d="M78 78h17" stroke="#ff7646" stroke-width="7"/>
+<rect x="216" y="108" width="23" height="52" fill="url(#slots)" stroke="none"/>
+<circle cx="227" cy="83" r="9" fill="#ff734d"/>
+<path d="M227 83l5-5"/>
+</g>
+<g transform="rotate(20 256 92)">
+<path d="M219 114V73C219 5 316 5 316 73V114H306V74C306 22 229 22 229 74V114Z" fill="#fff"/>
+<path d="M221 67C223 8 312 9 314 67" stroke-width="15"/><path d="M221 67C223 8 312 9 314 67" stroke="#4db2ff" stroke-width="9"/>
+<path d="M218 92q-18 1-17 28q2 24 20 20M316 92q20 1 18 28q-2 24-20 20" fill="#ffdd50"/>
+<rect x="215" y="86" width="20" height="61" rx="9" fill="#fff"/><rect x="300" y="86" width="20" height="61" rx="9" fill="#fff"/>
+<path d="M222 94v28M312 96v33" stroke="#70c7ff" stroke-width="5"/>
+</g>
+<path d="M34 64L20 52M48 54L39 38M28 83L12 78" stroke="#ff7745" stroke-width="5"/>
+<use href="#spark" x="150" y="26"/><use href="#spark" x="325" y="165"/>
+<path d="M77 31l6-7 6 7 9-10 6 7" stroke="#2685d2"/>
+</g></symbol>
+<symbol id="sheet" viewBox="0 0 360 223">
+<g stroke="#174d99" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M34 131Q13 63 104 43T260 54Q345 84 313 153T144 199Q56 197 34 131Z" stroke="none" fill="#ffed97"/>
+<ellipse cx="183" cy="184" rx="110" ry="22" fill="url(#grain)" stroke="none"/>
+<g transform="rotate(8 174 105)">
+<rect x="89" y="25" width="165" height="177" rx="11" fill="#ff7643"/>
+<rect x="84" y="19" width="165" height="177" rx="11" fill="#62c1ff"/>
+<path d="M97 34H235V153L211 180H97Z" fill="#fffef6"/>
+<path d="M211 180V154H235" fill="#b9dfff"/>
+<path d="M126 42l4-21h21q3-22 21-16q10 3 10 16h21l4 21Z" fill="#ffcf33"/>
+<circle cx="166" cy="16" r="4" fill="white"/>
+<path d="M113 57H164M113 63H144" stroke-width="3.5"/>
+<g fill="#fff" stroke-width="2.6">
+<path id="recordline" d="M115 79h12v11h-12z M139 79h12v11h-12z M163 79h12v11h-12z M187 79h12v11h-12z"/>
+<use href="#recordline" y="24"/><use href="#recordline" y="48"/>
+</g>
+<g fill="#074fa4" stroke="none"><rect x="138" y="79" width="14" height="11"/><rect x="187" y="103" width="12" height="11"/><rect x="115" y="127" width="12" height="11"/></g>
+<path d="M115 154h63M115 162h45" stroke="#82bbee"/>
+<path d="M186 60Q192 61 195 69L216 48" stroke="#ff6839" stroke-width="5"/>
+</g>
+<g transform="translate(277 109) rotate(35)">
+<path d="M-13-59V63L0 92L13 63V-59Z" fill="#ffda40"/>
+<path d="M-13 63l7-4 6 5 6-5 7 4L0 92Z" fill="#fff3c9"/>
+<path d="M-4 82H4L0 92Z" fill="#174d99"/>
+<path d="M-13-60V-74Q-13-80-7-80H7Q13-80 13-74V-60Z" fill="#ff825c"/>
+<path d="M-13-60H13V-47H-13Z" fill="#fff"/>
+<path d="M-6-45V54" stroke="white"/><path d="M6-45V54" stroke="#ff953e"/>
+</g>
+<use href="#spark" x="50" y="115"/><use href="#spark" x="278" y="42"/>
+<path d="M295 154l18 6M303 137l20 1M288 169l9 11" stroke="#ff7342" stroke-width="5"/>
+<path d="M55 51L36 35M72 43L63 22" stroke="#3d9ade" stroke-width="4"/>
+</g></symbol>
+</defs></svg>
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="topic-campus" viewBox="0 0 200 145">
+<g stroke="#175097" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#72bbfe" d="M29 72l10-28h121l11 28z"/><path fill="#fff4c8" d="M32 71h135v49H32z"/>
+<path fill="#fffdf5" d="M69 51h62v67H69z"/><path fill="#7ccaff" d="M57 55l43-32 44 32z"/>
+<path fill="#ff7969" d="M100 24V4l27 6-27 8"/><circle cx="100" cy="64" r="12" fill="white"/>
+<path fill="none" d="M100 56v8l6 2"/><path fill="#70c9ff" d="M86 116V94a14 14 0 0 1 28 0v22zM43 82h14v17H43zm99 0h14v17h-14z"/>
+<path fill="#fff" d="M69 109h62v7H69zM61 116h78v7H61z"/><path fill="#64d299" d="M13 122c-13-8 1-29 14-17 5-18 34-12 31 6 9-1 11 5 9 11zm124 0c-3-13 6-20 19-17 6-19 33-11 31 6q12 12-1 11z"/>
+<path d="M10 123h180m-144 7h94" fill="none"/></g></symbol>
+<symbol id="topic-friends" viewBox="0 0 200 145">
+<g stroke="#aa4e20" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(-9 71 61)"><path fill="#ffc344" d="M32 80q-15-2-15-18V36q0-16 18-16h65q16 0 16 15v31q0 13-18 14H62L37 98l3-18z"/>
+<path d="M33 39q0-9 11-9h16" fill="none" stroke="white" stroke-width="5"/>
+<path d="M47 50v4m35-4v4m-23 0q6 9 13 0" fill="none" stroke-width="5"/><path d="M37 59h5m44 0h5" stroke="#ff815b" stroke-width="6"/></g>
+<g transform="rotate(8 135 91)"><path fill="#fffaf0" d="M93 113q-16 0-16-18V71q0-18 18-18h68q16 0 16 17v25q0 18-16 18h-5l4 16-26-16z"/>
+<path fill="#ff7d78" d="M129 100C72 65 125 55 129 77c9-21 51-8 0 23Z"/></g>
+<path d="M140 27l5-13m8 23 16-8m-9 18h13" stroke="#ff9842" fill="none" stroke-width="5"/></g></symbol>
+<symbol id="topic-lantern" viewBox="0 0 200 145">
+<g stroke="#973a44" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" transform="rotate(8 100 75)">
+<path fill="none" d="M89 17Q100-9 111 17M100 103v17"/>
+<rect x="78" y="14" width="44" height="94" rx="4" fill="#ffdd59"/>
+<rect x="42" y="24" width="116" height="74" rx="33" fill="#ff7974"/>
+<ellipse cx="100" cy="61" rx="36" ry="37" fill="#ff9372"/>
+<ellipse cx="100" cy="61" rx="15" ry="37" fill="#ff695e"/>
+<path d="M52 54q2-14 13-18" fill="none" stroke="#fff3c2" stroke-width="6"/>
+<path fill="#ffe762" d="M101 39l20 22-20 23-21-23zM94 116h12l4 20H90z"/>
+<path d="M95 116h11" stroke="#ff574e" stroke-width="6"/></g>
+<path d="M24 28v22m-11-11h22m129 57v27m-14-14h27m0-81v10m-5-5h10" stroke="#ff9a23" stroke-width="4" stroke-linecap="round"/></symbol>
+<symbol id="topic-cinema" viewBox="0 0 200 145">
+<g stroke="#4e3792" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" transform="rotate(-8 90 83)">
+<rect x="25" y="51" width="121" height="71" rx="7" fill="#ac94fc"/><path fill="#fff" d="M25 49h121v18H25zM25 49l-4-17 116-19 4 17z"/>
+<path stroke-width="9" stroke="#513b8b" d="M34 33l12 10m17-15 12 10m17-15 12 10m12-14 12 10M44 54l-10 8m40-8-11 8m40-8-10 8m40-8-10 8"/>
+<path fill="#ffe461" d="M70 78l26 15-26 16z"/></g>
+<g stroke="#8c4436" stroke-width="3" stroke-linejoin="round" transform="rotate(9 146 96)">
+<path fill="#ffeb9a" d="M123 86q-20-7-5-21-2-11 11-12 9-15 20-4 18-6 18 9 14 0 12 13 12 14-11 16z"/>
+<path fill="#fff8e5" d="M114 76h66l-8 51h-49z"/><path fill="#ff7670" d="M127 76h10l3 51h-9zm27 0h11l-4 51h-9z"/></g></symbol>
+<symbol id="topic-language" viewBox="0 0 200 145">
+<g stroke="#146353" stroke-width="3.3" stroke-linejoin="round" stroke-linecap="round">
+<g transform="rotate(14 96 67)"><circle cx="96" cy="67" r="54" fill="#79dbff"/><ellipse cx="96" cy="67" rx="26" ry="54" fill="none"/><path d="M42 67h108M52 39q40 16 88 0M52 95q40-16 88 0M96 13v108" fill="none"/></g>
+<g transform="rotate(-12 48 91)"><rect x="19" y="58" width="55" height="67" rx="8" fill="#5bc997"/><rect x="25" y="53" width="55" height="66" rx="8" fill="#fffef5"/><path d="M37 104l15-36 15 36m-24-13h18" stroke="#0c806c" stroke-width="6" fill="none"/></g>
+<path fill="#ffe56d" d="M138 72h35q13 0 13 14v14q0 11-12 11h-13l-17 13v-13h-7q-12 0-12-11V86q0-14 13-14z"/>
+<path d="M141 91h1m13 0h1m13 0h1" stroke-width="6"/></g></symbol>
+<symbol id="topic-bowl" viewBox="0 0 200 145">
+<g stroke="#9b501c" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round">
+<path d="M115 66l53-55m-35 56 48-45" stroke-width="7"/><path d="M115 66l53-55m-35 56 48-45" stroke="#ffae54" stroke-width="3"/>
+<path fill="#fff7cb" d="M40 72q-3-13 13-15-4-20 18-17 12-14 28-3 24-14 35 9 17-4 20 12 14 1 11 14Z"/>
+<path fill="#5ccd83" d="M97 74q-5-29 26-21 17-13 25 3 17-4 12 18z"/>
+<ellipse cx="76" cy="65" rx="25" ry="22" fill="white"/><circle cx="76" cy="66" r="12" fill="#ffce36"/>
+<path fill="#ff8666" d="M32 71q7 48 67 48 59 0 69-48z"/>
+<path fill="#fff7dc" d="M30 70h139v9H30zM76 116h48v10H76z"/>
+<path d="M73 92v4m53-4v4m-34-1q8 11 16 0" fill="none" stroke-width="5"/>
+<path d="M43 36q9-6 1-14t1-12m26 13q-6-7 0-14" stroke="#f59537" fill="none" stroke-width="4"/></g></symbol>
+</svg>
+
+   <div class="desk"><header class="top"><a class="logo" href="./"><svg aria-hidden="true" class=""><use href="#fish"/></svg>大一上复习清单</a><i>Writing</i>
+   <button class="switch" aria-haspopup="dialog">切换题型</button></header>
+   <main><div class="topic-head"><svg aria-hidden="true" class=""><use href="#sheet"/></svg><div><h1>作文专项</h1><p>四级作文的话题与《领航》课文相关。这里按教材整理六个单元的主题，方便回顾和选材，<strong>不押题</strong>。</p></div></div>
+   <ul><li class="topic-campus"><em>Unit 01</em><svg aria-hidden="true" class=""><use href="#topic-campus"/></svg><h2>大学生活</h2><p lang="en">College Life</p></li><li class="topic-friends"><em>Unit 02</em><svg aria-hidden="true" class=""><use href="#topic-friends"/></svg><h2>人与人际关系</h2><p lang="en">People and Relationships</p></li><li class="topic-lantern"><em>Unit 03</em><svg aria-hidden="true" class=""><use href="#topic-lantern"/></svg><h2>节日与传统</h2><p lang="en">Holidays and Traditions</p></li><li class="topic-cinema"><em>Unit 04</em><svg aria-hidden="true" class=""><use href="#topic-cinema"/></svg><h2>休闲</h2><p lang="en">Leisure</p></li><li class="topic-language"><em>Unit 05</em><svg aria-hidden="true" class=""><use href="#topic-language"/></svg><h2>语言学习</h2><p lang="en">Language Learning</p></li><li class="topic-bowl"><em>Unit 06</em><svg aria-hidden="true" class=""><use href="#topic-bowl"/></svg><h2>饮食与文化</h2><p lang="en">Food and Culture</p></li></ul></main></div>
+   <dialog id="jump" aria-label="切换题型"><form method="dialog"><button aria-label="关闭">×</button></form><h2>大一上复习清单</h2><nav><a class="listening" href="listening.html" >听力自习室</a><a class="terms" href="cloze.html" >选词填空</a><a class="match" href="matching.html" >段落匹配</a><a class="translation" href="translation.html" >段落翻译</a><a class="writing" href="writing.html" aria-current="page">作文专项</a></nav></dialog>
+   <script>document.querySelector('.switch').onclick=()=>document.getElementById('jump').showModal()</script>
+   </body></html>

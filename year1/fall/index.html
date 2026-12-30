@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#dbf3ff">
+<title>大一上 · 期末英语复习清单</title><link rel="icon" href="/fish.svg"><script>(function enter(grade,details,attrs){
+ const key='english:chosen-semester';
+ const path=location.pathname.replace(/index\.html$/,'');
+ if(grade){
+   const nav=performance.getEntriesByType('navigation')[0]?.type;
+   const internal=document.referrer.startsWith(location.origin+'/') &&
+     (document.referrer.startsWith(location.origin+grade) || new URL(document.referrer).pathname==='/');
+   let selected=false;
+   try{selected=sessionStorage.getItem(key)===grade}catch{}
+   if(!internal && !(selected && (nav==='reload'||nav==='back_forward'))){
+     document.documentElement.hidden=true;
+     location.replace('/#'+path);
+     return;
+   }
+   if(path!==location.pathname)history.replaceState(null,'',path+location.search+location.hash);
+ }else{
+   const target=location.hash.slice(1);
+   if(path!==location.pathname || location.hash)history.replaceState(null,'',path+location.search);
+   document.addEventListener('DOMContentLoaded',()=>{
+     for(const link of document.querySelectorAll('.book')){
+       const dir=link.pathname;
+       if(details.includes(target) && target.startsWith(dir))link.href=target;
+       link.addEventListener('click',()=>{try{sessionStorage.setItem(key,dir)}catch{}});
+     }
+   });
+ }
+ const tag=document.createElement('script');
+ for(const [k,v] of Object.entries(attrs))tag.setAttribute(k,v);
+ document.head.appendChild(tag);
+})("/year1/fall/",[],{"src":"https://cloud.umami.is/script.js","data-website-id":"5051e328-f1e5-4256-92c8-b26d43e7c329","data-domains":"english.stonefish.work","data-exclude-search":"true","data-exclude-hash":"true","data-do-not-track":"true","data-fetch-credentials":"omit","data-performance":"false","data-errors":"false"});</script>
+
+<link rel="stylesheet" href="fresh.css">
+</head>
+<body>
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#1c67bc" opacity=".46"/></pattern>
+<pattern id="slots" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M2 0V6" stroke="#1556ae" stroke-width="2.4"/></pattern>
+<pattern id="tape" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(27)"><rect width="12" height="12" fill="#ffe05b"/><rect width="5" height="12" fill="#ffef9b"/></pattern>
+<g id="spark" stroke="#194fa0" fill="#ffdb35" stroke-width="2" stroke-linejoin="round"><path d="M0 -13Q1 0 9 0Q1 0 0 13Q-1 0 -9 0Q-1 0 0 -13"/></g>
+<symbol id="sun" viewBox="0 0 66 62">
+<g stroke-linecap="round" fill="none" stroke="#ffb020" stroke-width="4"><path d="M34 2v6M50 7l-4 5M60 18l-6 3M63 34l-6-1M55 49l-5-4M42 58l-2-6M25 59l2-6M11 51l5-5M3 36l6-1M4 21l6 2M17 7l4 5"/></g><circle cx="33" cy="31" r="19" fill="#ffda2b"/><g stroke="#17498a" fill="none" stroke-width="2.3" stroke-linecap="round"><path d="M26 29v2M40 29v2M29 36q4 4 8-1"/></g><path stroke="#fb7d47" stroke-width="3" stroke-linecap="round" d="M20 34h3M43 34h3"/></symbol>
+<symbol id="fish" viewBox="0 0 64 46"><g stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="none" stroke-linecap="round"><path d="M14 21Q36 0 56 23Q37 43 14 21L3 32L5 12L14 21M33 13Q29 23 35 32"/><path d="M50 9l2-5M56 13l5-3M44 20v1"/></g></symbol>
+<symbol id="wave" viewBox="0 0 88 30"><path d="M3 9q8 7 16 0q8 7 16 0q8 7 16 0q8 7 16 0q8 7 16 0M19 20q8 7 16 0q8 7 16 0q8 7 16 0" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="tick" viewBox="0 0 32 26"><path d="M3 13Q8 16 12 23Q18 10 29 3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+<symbol id="playbook" viewBox="0 0 360 223">
+<g stroke="#174d99" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M40 123C24 65 96 27 173 41S336 53 329 127S220 215 104 199Q25 193 40 123" stroke="none" fill="#bdeaff"/>
+<path d="M61 179Q131 143 265 177Q305 192 233 201L105 205Z" stroke="none" fill="url(#grain)"/>
+<path d="M274 117C342 128 316 206 224 195C130 187 37 240 39 170Q41 150 69 151"/>
+<g transform="rotate(-8 155 128)">
+<rect x="65" y="46" width="40" height="19" rx="4" fill="#fff"/>
+<rect x="150" y="47" width="26" height="16" rx="3" fill="#ff7442"/>
+<path d="M182 60V48H234V60M208 48V59" fill="white"/>
+<rect x="58" y="64" width="198" height="123" rx="14" fill="#247cdf"/>
+<rect x="52" y="56" width="197" height="122" rx="13" fill="#ffda42"/>
+<rect x="62" y="67" width="145" height="99" rx="8" fill="#fffef5"/>
+<path fill="#65c3ff" d="M63 89H206V145H63Z" stroke-width="2"/>
+<path d="M64 139H205V145H64Z" fill="#ff7542" stroke="none"/>
+<rect x="77" y="99" width="114" height="35" rx="17" fill="#174c96"/>
+<rect x="107" y="109" width="53" height="15" rx="2" fill="#d8f1ff"/>
+<g fill="#fffef5" stroke-width="2"><circle cx="96" cy="116" r="14"/><circle cx="171" cy="116" r="14"/></g>
+<g stroke-width="4.5"><circle cx="96" cy="116" r="6"/><circle cx="171" cy="116" r="6"/></g>
+<path d="M74 78h26M106 78h7M163 77h31M95 165l4-11h73l4 11" stroke-width="2.4"/>
+<path d="M78 78h17" stroke="#ff7646" stroke-width="7"/>
+<rect x="216" y="108" width="23" height="52" fill="url(#slots)" stroke="none"/>
+<circle cx="227" cy="83" r="9" fill="#ff734d"/>
+<path d="M227 83l5-5"/>
+</g>
+<g transform="rotate(20 256 92)">
+<path d="M219 114V73C219 5 316 5 316 73V114H306V74C306 22 229 22 229 74V114Z" fill="#fff"/>
+<path d="M221 67C223 8 312 9 314 67" stroke-width="15"/><path d="M221 67C223 8 312 9 314 67" stroke="#4db2ff" stroke-width="9"/>
+<path d="M218 92q-18 1-17 28q2 24 20 20M316 92q20 1 18 28q-2 24-20 20" fill="#ffdd50"/>
+<rect x="215" y="86" width="20" height="61" rx="9" fill="#fff"/><rect x="300" y="86" width="20" height="61" rx="9" fill="#fff"/>
+<path d="M222 94v28M312 96v33" stroke="#70c7ff" stroke-width="5"/>
+</g>
+<path d="M34 64L20 52M48 54L39 38M28 83L12 78" stroke="#ff7745" stroke-width="5"/>
+<use href="#spark" x="150" y="26"/><use href="#spark" x="325" y="165"/>
+<path d="M77 31l6-7 6 7 9-10 6 7" stroke="#2685d2"/>
+</g></symbol>
+<symbol id="sheet" viewBox="0 0 360 223">
+<g stroke="#174d99" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M34 131Q13 63 104 43T260 54Q345 84 313 153T144 199Q56 197 34 131Z" stroke="none" fill="#ffed97"/>
+<ellipse cx="183" cy="184" rx="110" ry="22" fill="url(#grain)" stroke="none"/>
+<g transform="rotate(8 174 105)">
+<rect x="89" y="25" width="165" height="177" rx="11" fill="#ff7643"/>
+<rect x="84" y="19" width="165" height="177" rx="11" fill="#62c1ff"/>
+<path d="M97 34H235V153L211 180H97Z" fill="#fffef6"/>
+<path d="M211 180V154H235" fill="#b9dfff"/>
+<path d="M126 42l4-21h21q3-22 21-16q10 3 10 16h21l4 21Z" fill="#ffcf33"/>
+<circle cx="166" cy="16" r="4" fill="white"/>
+<path d="M113 57H164M113 63H144" stroke-width="3.5"/>
+<g fill="#fff" stroke-width="2.6">
+<path id="recordline" d="M115 79h12v11h-12z M139 79h12v11h-12z M163 79h12v11h-12z M187 79h12v11h-12z"/>
+<use href="#recordline" y="24"/><use href="#recordline" y="48"/>
+</g>
+<g fill="#074fa4" stroke="none"><rect x="138" y="79" width="14" height="11"/><rect x="187" y="103" width="12" height="11"/><rect x="115" y="127" width="12" height="11"/></g>
+<path d="M115 154h63M115 162h45" stroke="#82bbee"/>
+<path d="M186 60Q192 61 195 69L216 48" stroke="#ff6839" stroke-width="5"/>
+</g>
+<g transform="translate(277 109) rotate(35)">
+<path d="M-13-59V63L0 92L13 63V-59Z" fill="#ffda40"/>
+<path d="M-13 63l7-4 6 5 6-5 7 4L0 92Z" fill="#fff3c9"/>
+<path d="M-4 82H4L0 92Z" fill="#174d99"/>
+<path d="M-13-60V-74Q-13-80-7-80H7Q13-80 13-74V-60Z" fill="#ff825c"/>
+<path d="M-13-60H13V-47H-13Z" fill="#fff"/>
+<path d="M-6-45V54" stroke="white"/><path d="M6-45V54" stroke="#ff953e"/>
+</g>
+<use href="#spark" x="50" y="115"/><use href="#spark" x="278" y="42"/>
+<path d="M295 154l18 6M303 137l20 1M288 169l9 11" stroke="#ff7342" stroke-width="5"/>
+<path d="M55 51L36 35M72 43L63 22" stroke="#3d9ade" stroke-width="4"/>
+</g></symbol>
+</defs></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="library" aria-hidden="true"><defs>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#185895" opacity=".45"/></pattern>
+<symbol id="plane" viewBox="0 0 245 100">
+ <path d="M5 71C53 121 111 40 75 42C40 43 76 115 157 53" fill="none" stroke="#328fda" stroke-width="2.5" stroke-dasharray="6 7" stroke-linecap="round"/>
+ <g stroke="#135393" stroke-width="2.7" stroke-linejoin="round"><path fill="#fff" d="M139 28L239 5L192 79L176 51Z"/><path fill="#84d2ff" d="M163 43L239 5L176 51L169 73Z"/><path fill="#296ec0" d="M169 73L176 51L183 62Z"/></g>
+</symbol>
+<symbol id="terms" viewBox="0 0 230 180">
+ <path fill="#ffd4a4" d="M14 95Q4 41 87 31T212 67Q235 144 147 160T14 95"/><ellipse fill="url(#dots)" cx="106" cy="149" rx="80" ry="14"/>
+ <g stroke="#944720" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none">
+ <g transform="rotate(-12 104 90)">
+ <path d="M50 39H145L164 60V150H53Q38 150 38 135V52Q38 39 50 39Z" fill="#ff8936"/>
+ <path d="M48 128H161V145H48Q33 136 48 128Z" fill="#fffdfa"/><path d="M55 137H151" stroke="#fcb479" stroke-width="2"/>
+ <path d="M38 133V36Q38 25 50 25H161V126H51Q40 126 38 133Z" fill="#ff9b40"/>
+ <path fill="#ff6f24" d="M38 133V36Q38 25 50 25H57V126H51Q40 126 38 133Z"/>
+ <path d="M39 44H56M39 52H56M39 102H56M39 110H56" stroke="#fff7bc"/>
+ <rect x="70" y="42" width="77" height="55" rx="5" fill="#fffbe4"/>
+ <path d="M82 81L93 55L104 81M86 73H100M128 81V64M127 72C125 55 108 63 111 75Q115 87 127 76" stroke-width="4"/>
+ <path d="M73 110H115" stroke="#fff6b9" stroke-width="4"/>
+ <path fill="#44c59b" d="M81 135V163L93 155L103 163V135Z"/>
+ </g>
+ <g transform="rotate(14 170 117)"><circle cx="170" cy="117" r="38" fill="#ffa12d"/><circle cx="166" cy="114" r="36" fill="#ffda39"/><circle cx="166" cy="114" r="28" stroke="#f29b15" fill="#ffe661"/>
+ <path d="M176 103Q173 98 165 99C151 99 150 112 165 114S181 130 166 130Q159 130 154 126M166 94V135" stroke-width="4"/></g>
+ <path d="M181 43l9-13m0 22 16-6M22 74l-13-8" stroke="#fa7422" stroke-width="4"/>
+ </g><use href="#spark" x="34" y="33"/><use href="#spark" x="208" y="82"/>
+</symbol>
+<symbol id="reading" viewBox="0 0 230 180">
+ <path fill="#b8f1d3" d="M10 101Q3 24 107 26T218 95Q213 152 130 157T10 101"/><ellipse fill="url(#dots)" cx="100" cy="149" rx="84" ry="15"/>
+ <g fill="none" stroke="#136453" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <g transform="rotate(8 110 95)">
+ <path fill="#28be8a" d="M14 57Q70 47 108 70Q138 48 204 54L204 143Q144 135 108 157Q66 137 14 147Z"/>
+ <path fill="#d0ffe2" d="M21 51Q70 45 108 70Q135 48 197 48L197 135Q144 129 108 149Q68 131 21 139Z"/>
+ <path fill="#fffefa" d="M26 35Q77 28 108 55Q134 28 190 34V126Q137 121 108 146Q76 121 26 128Z"/>
+ <path d="M108 55V145M40 55Q68 53 89 66" stroke-width="4"/><path d="M41 71Q68 69 91 82M41 83Q68 81 91 94M41 95Q66 93 78 100M41 108Q68 105 91 118M125 113L175 102" stroke="#79bda4"/>
+ <path d="M40 86Q65 81 87 95" stroke="#ffdc48" stroke-width="8" opacity=".64"/>
+ <path fill="#ff7957" d="M43 129V153L53 147L63 154V129"/>
+ </g>
+ <g transform="rotate(-37 152 72)">
+ <rect x="145" y="105" width="15" height="26" fill="#fff"/><rect x="141" y="120" width="23" height="58" rx="9" fill="#ffcc2c"/>
+ <circle cx="152" cy="69" r="46" fill="#32c594"/><circle cx="152" cy="69" r="38" fill="#e2fbff"/>
+ <path d="M131 54L128 81L149 69M131 71L141 63M166 53L179 68M172 60Q158 52 157 66T176 64" stroke-width="4"/>
+ <path d="M166 40Q183 48 183 66M150 98L155 97M147 132V159" stroke="white" stroke-width="5"/>
+ </g><path d="M88 29L82 13M76 36L61 26M194 37L208 27" stroke="#19b883" stroke-width="4"/></g>
+ <use href="#spark" x="17" y="93"/><use href="#spark" x="206" y="63"/>
+</symbol>
+<symbol id="translation" viewBox="0 0 230 180">
+ <ellipse fill="#ffc9c1" cx="117" cy="97" rx="108" ry="63"/><ellipse fill="url(#dots)" cx="112" cy="148" rx="83" ry="15"/>
+ <g fill="none" stroke="#963f42" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.1">
+ <g transform="rotate(-10 75 68)"><path d="M41 32H115Q128 32 128 46V99Q128 115 113 115H65L38 134L43 115Q23 115 23 99V50Q24 32 41 32Z" fill="#fb675c"/>
+ <path d="M36 25H110Q123 25 123 39V92Q123 108 108 108H60L33 127L38 108Q18 108 18 92V43Q19 25 36 25Z" fill="#fffdf5"/>
+ <path d="M49 89L69 45H73L91 89M56 75H85" stroke="#fa5e4f" stroke-width="8"/></g>
+ <g transform="rotate(9 159 113)">
+ <path d="M119 68H195Q211 68 211 84V132Q211 147 196 147L203 165L177 148H119Q102 148 102 131V85Q102 68 119 68" fill="#ed5f5d"/>
+ <path d="M115 62H191Q207 62 207 78V126Q207 141 192 141L199 159L173 142H115Q98 142 98 125V79Q98 62 115 62" fill="#ff8e7f"/>
+ <path d="M152 78L156 85M127 91H179M168 92Q162 115 130 126M137 97Q148 117 176 125" stroke="#fff" stroke-width="6"/></g>
+ <path d="M139 28Q168 18 183 46L169 43M183 46L186 32M87 151Q64 157 53 134L51 148M53 134L67 137" stroke="#235296" stroke-width="4"/>
+ <path d="M11 45L3 36M17 34L13 20M215 81L226 73" stroke="#ff6b56" stroke-width="4"/></g>
+ <use href="#spark" x="117" y="16"/><use href="#spark" x="20" y="143"/>
+</symbol>
+<symbol id="tea" viewBox="0 0 60 70">
+ <g stroke="#154b87" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5">
+ <path fill="#fff" d="M24 36L31 7L51 4L52 9L35 12L29 37Z"/><path fill="white" d="M9 21H50L44 65H16Z"/>
+ <path fill="#ffaf32" d="M11 31H49L44 65H16Z"/><circle cx="39" cy="44" r="11" fill="#fff797"/><path fill="none" stroke="#ffad29" d="M39 37V51M33 40L45 48M33 48L45 40"/>
+ <path stroke="white" d="M18 36L20 51"/><rect x="6" y="18" width="47" height="8" rx="3" fill="#ffe356"/><path fill="#54ce8e" d="M24 17Q6 21 6 5Q20 3 24 17Z"/></g>
+</symbol></defs></svg>
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="tiles" viewBox="0 0 230 180">
+<ellipse cx="118" cy="95" rx="100" ry="61" fill="#ffdfb4" transform="rotate(9 118 95)"/>
+<g stroke="#ac4a12" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <g transform="rotate(-8 117 110)">
+ <rect x="20" y="85" width="188" height="68" rx="11" fill="#ff9639"/>
+ <rect x="20" y="77" width="188" height="68" rx="11" fill="#fff7d8"/>
+ <path d="M80 86v50m65-50v50" stroke-width="2.5" stroke-dasharray="5 6"/>
+ <path d="M35 126l14-32h5l13 32m-26-12h20M190 97c-34-18-37 44 0 27" fill="none" stroke-width="7"/>
+ <path d="M93 128h39" stroke="#ff8736" stroke-width="6"/>
+ </g>
+ <g transform="rotate(10 102 47)">
+ <rect x="71" y="18" width="63" height="61" rx="10" fill="#fb912c"/>
+ <rect x="71" y="11" width="63" height="61" rx="10" fill="#ffcf40"/>
+ <path d="M92 57V26h12c15 0 15 15 0 15H92h14c15 0 15 16 0 16Z" fill="none" stroke-width="6"/>
+ <path d="M79 31V20h10" stroke="#fff" fill="none"/>
+ </g>
+ <path d="M106 86l5 15 8-12" stroke="#12549a" fill="none"/>
+ <path d="M35 30q1 13 12 15-11 3-12 16-2-14-12-16 10-2 12-15Zm161 94q2 14 13 16-10 2-13 15-2-13-13-15 11-2 13-16Z" fill="#ffdb41" stroke="#16559a" stroke-width="2.5"/>
+ <path d="M148 43l14-12m-8 23 18-2m-28 107 15 6" stroke="#ff8531"/>
+</g></symbol>
+<symbol id="match" viewBox="0 0 230 180">
+<ellipse cx="118" cy="98" rx="104" ry="62" fill="#e6d8ff" transform="rotate(-12 118 98)"/>
+<g fill="none" stroke="#55319b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-9 112 90)">
+ <rect x="33" y="33" width="122" height="127" rx="10" fill="#b791f3"/>
+ <rect x="27" y="25" width="122" height="127" rx="10" fill="#fffdf5"/>
+ <path d="M48 48h67M48 63h48M48 91h56M48 106h36M48 130h45" stroke="#af8dea" stroke-width="6"/>
+ <path d="M64 19v14q0 10 9 10t9-10V16q0-10-14-8-10 1-10 15" stroke="#15509a"/>
+</g>
+<g transform="rotate(13 158 98)">
+ <path d="M110 91h24c-14-35 36-35 23 0h27v24c34-15 34 35 0 22v27h-74v-26c32 13 32-35 0-22Z" fill="#9670d6"/>
+ <path d="M110 84h24c-14-35 36-35 23 0h27v24c34-15 34 35 0 22v27h-74v-26c32 13 32-35 0-22Z" fill="#c8a6ff"/>
+ <path d="M139 119l10 9 19-24" stroke="white" stroke-width="8"/>
+</g>
+<path d="M194 29q1 14 13 17-11 2-13 16-2-14-13-16 11-3 13-17ZM24 109q2 11 11 13-10 2-11 13-1-11-10-13 9-2 10-13Z" fill="#ffda3b" stroke="#12539c" stroke-width="2.5"/>
+<path d="M160 36l6-14m5 21 7-6M21 55l-10-6" stroke="#ff9335"/>
+</g></symbol></svg>
+
+<div class="desk">
+<header class="top">
+  <a class="logo" href="/" aria-label="大一上，切换学期"><svg aria-hidden="true" class=""><use href="#fish"/></svg>大一上 <span>切换学期</span></a>
+  <a class="portfolio" data-umami-event="portfolio" href="https://stonefish.work/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 48 38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 31V6Q4 4 7 4H20L25 9H42V32H5Z" fill="#ffb442"/><path d="M10 30L8 10L34 4L40 27" fill="white"/><path d="M13 14L29 10M14 18L22 16"/><path d="M4 32L8 16H45L41 34H6Z" fill="#ffdc4f"/><path fill="#fffef5" d="M26 18L28 22L33 23L29 26L30 31L26 28L21 31L22 26L19 23L24 22Z"/></svg>我的作品集</a>
+<div class="exam-link"><button id="exam-open" aria-haspopup="dialog"><svg aria-hidden="true" class=""><use href="#list"/></svg>查看考试题型</button></div></header>
+<main>
+  <div class="hero">
+    <svg class="plane" aria-hidden="true"><use href="#plane"/></svg>
+    <h1>期末英语复习清单</h1>
+    <svg class="sun" aria-hidden="true"><use href="#sun"/></svg>
+    <svg class="wave" aria-hidden="true"><use href="#wave"/></svg>
+  </div>
+  <section class="cards" aria-label="复习题型"><article class="listening">
+ <a href="listening.html" data-umami-event="open-listening">
+  <span class="score"><strong>35</strong> 分</span>
+  <svg aria-hidden="true" class="illustration"><use href="#playbook"/></svg><h2>听力自习室</h2>
+  <svg class="arrow" viewBox="0 0 48 22" aria-hidden="true"><path d="M3 12Q19 10 44 11M34 3L45 11L34 19" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ </a>
+ <label title="标记已复习"><input type="checkbox" id="done-listening" aria-label="听力自习室已复习"><span><svg aria-hidden="true" class=""><use href="#tick"/></svg></span>01</label><i class="chapter" aria-hidden="true">Listening</i>
+ </article><article class="terms">
+ <a href="cloze.html" data-umami-event="open-cloze">
+  <span class="score"><strong>10</strong> 分</span>
+  <svg aria-hidden="true" class="illustration"><use href="#tiles"/></svg><h2>选词填空</h2>
+  <svg class="arrow" viewBox="0 0 48 22" aria-hidden="true"><path d="M3 12Q19 10 44 11M34 3L45 11L34 19" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ </a>
+ <label title="标记已复习"><input type="checkbox" id="done-cloze" aria-label="选词填空已复习"><span><svg aria-hidden="true" class=""><use href="#tick"/></svg></span>02</label><i class="chapter" aria-hidden="true">Cloze</i>
+ </article><article class="match">
+ <a href="matching.html" data-umami-event="open-matching">
+  <span class="score"><strong>15</strong> 分</span>
+  <svg aria-hidden="true" class="illustration"><use href="#match"/></svg><h2>段落匹配</h2>
+  <svg class="arrow" viewBox="0 0 48 22" aria-hidden="true"><path d="M3 12Q19 10 44 11M34 3L45 11L34 19" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ </a>
+ <label title="标记已复习"><input type="checkbox" id="done-matching" aria-label="段落匹配已复习"><span><svg aria-hidden="true" class=""><use href="#tick"/></svg></span>03</label><i class="chapter" aria-hidden="true">Matching</i>
+ </article><article class="translation">
+ <a href="translation.html" data-umami-event="open-translation">
+  <span class="score"><strong>15</strong> 分</span>
+  <svg aria-hidden="true" class="illustration"><use href="#translation"/></svg><h2>段落翻译</h2>
+  <svg class="arrow" viewBox="0 0 48 22" aria-hidden="true"><path d="M3 12Q19 10 44 11M34 3L45 11L34 19" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ </a>
+ <label title="标记已复习"><input type="checkbox" id="done-translation" aria-label="段落翻译已复习"><span><svg aria-hidden="true" class=""><use href="#tick"/></svg></span>04</label><i class="chapter" aria-hidden="true">Translation</i>
+ </article><article class="writing">
+ <a href="writing.html" data-umami-event="open-writing">
+  <span class="score"><strong>15</strong> 分</span>
+  <svg aria-hidden="true" class="illustration"><use href="#sheet"/></svg><h2>作文专项</h2>
+  <svg class="arrow" viewBox="0 0 48 22" aria-hidden="true"><path d="M3 12Q19 10 44 11M34 3L45 11L34 19" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ </a>
+ <label title="标记已复习"><input type="checkbox" id="done-writing" aria-label="作文专项已复习"><span><svg aria-hidden="true" class=""><use href="#tick"/></svg></span>05</label><i class="chapter" aria-hidden="true">Writing</i>
+ </article></section>
+</main>
+<footer>
+  <div class="game-invite">
+    <a class="game" href="https://game.stonefish.work/" target="_blank" rel="noopener" data-umami-event="play-gduf" aria-label="放松一会（新标签页打开）" aria-describedby="game-note">
+      <svg aria-hidden="true" viewBox="0 0 52 40" fill="none" stroke="#124d86" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M25 10Q25 3 32 4L36 3"/>
+        <path fill="#fffdf4" d="M15 9H37Q44 9 46 18L49 30Q50 36 45 37Q41 38 37 33L33 28H19L14 34Q10 39 6 36Q2 34 4 27L7 17Q9 9 15 9Z"/>
+        <path d="M11 19H21M16 14V24" stroke-width="3.6"/>
+        <circle cx="33" cy="21" r="3" fill="#ffce34" stroke-width="1.6"/><circle cx="40" cy="16" r="3" fill="#ff805c" stroke-width="1.6"/>
+      </svg>
+      <span>放松一会</span>
+    </a>
+    <span id="game-note" role="tooltip">在文游里体验另一种人生</span>
+  </div>
+  <div class="progress"><svg aria-hidden="true"><use href="#tick"/></svg><span class="progress-label">已复习</span><output aria-label="已复习题型" aria-live="polite">0 / 5</output><span class="meter" aria-hidden="true"><i></i></span></div>
+  <button id="tip" data-umami-event="tip-open" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#fish"/></svg>小鱼的打赏箱</button>
+</footer>
+</div>
+<dialog aria-labelledby="thankyou">
+  <form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
+  <svg aria-hidden="true"><use href="#fish"/></svg>
+  <h2 id="thankyou">谢谢你的心意，祝你期末顺利！</h2>
+  <img width="621" height="626" alt="微信收款码" src="wechat-20261229.png">
+  <p>微信扫码打赏，金额随心</p>
+</dialog>
+<script>
+const invite=document.querySelector('.game-invite');
+for(const type of ['pointerenter','focusin'])invite.addEventListener(type,()=>invite.classList.remove('dismissed'));
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&invite.matches(':hover,:focus-within'))invite.classList.add('dismissed');
+});
+const dialog=document.querySelector('dialog');
+document.querySelector('#tip').onclick=()=>dialog.showModal();
+dialog.onclick=e=>{
+  if(e.target!==dialog)return;
+  const r=dialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+};
+const boxes=[...document.querySelectorAll('input')];
+function count(){
+ const n=boxes.filter(b=>b.checked).length;
+ document.querySelector('output').textContent=n+' / '+boxes.length;
+ document.querySelector('.meter i').style.width=(100*n/boxes.length)+'%';
+}
+function restore(){
+ for(const b of boxes)try{b.checked=localStorage.getItem('freshman:fall:checklist:'+b.id)==='1'}catch{}
+ count();
+}
+for(const b of boxes)b.onchange=()=>{
+ try{localStorage.setItem('freshman:fall:checklist:'+b.id,b.checked?'1':'0')}catch{}
+ count();
+};
+restore();
+addEventListener('pageshow',restore);
+addEventListener('storage',restore);
+</script>
+<dialog id="exam" aria-labelledby="exam-title">
+  <div class="exam-head"><h2 id="exam-title">大一上考试题型</h2><span>满分 <b>100</b> 分</span><form method="dialog"><button aria-label="关闭">×</button></form></div>
+  <div class="exam-pages">
+   <section class="listening">
+    <div class="exam-row"><h3>听力<small>四级题型</small></h3><div class="exam-points"><b>35</b> 分</div></div>
+    <div class="audio-scope">视听说教程 U1–U6</div>
+    <svg aria-hidden="true" class="audio-art"><use href="#playbook"/></svg>
+    <table aria-label="听力篇数与来源">
+     <thead><tr><th scope="col">题型</th><th scope="col">教材</th><th scope="col">课外四级</th></tr></thead>
+     <tbody><tr><th scope="row">新闻<span>3 篇</span></th>
+      <td>2 篇</td><td>1 篇<small>（首篇）</small></td></tr><tr><th scope="row">长对话<span>2 篇</span></th>
+      <td>2 篇</td><td>—</td></tr><tr><th scope="row">短文<span>2 篇</span></th>
+      <td>1 篇</td><td>1 篇</td></tr></tbody>
+    </table>
+    <div class="audio-note"><mark>第 5 单元可能不考</mark></div>
+   </section>
+   <div class="exam-list"><section class="terms">
+     <svg aria-hidden="true" class="exam-art"><use href="#tiles"/></svg>
+     <div class="exam-entry"><div class="exam-row"><h3>完型选词填空</h3><div class="exam-points"><b>10</b> 分</div></div>
+      <p>阅读实训 U1–U8<span>B 课文</span></p>
+     </div></section><section class="reading">
+     <svg aria-hidden="true" class="exam-art"><use href="#reading"/></svg>
+     <div class="exam-entry"><div class="exam-row"><h3>仔细阅读</h3><div class="exam-points"><b>10</b> 分</div></div>
+      <p>课外 2 篇<span>四级、高考难度各 1 篇</span></p>
+     </div></section><section class="match">
+     <svg aria-hidden="true" class="exam-art"><use href="#match"/></svg>
+     <div class="exam-entry"><div class="exam-row"><h3>长篇段落匹配</h3><div class="exam-points"><b>15</b> 分</div></div>
+      <p>阅读实训 U1–U8<span>A 课文</span></p>
+     </div></section><section class="translation">
+     <svg aria-hidden="true" class="exam-art"><use href="#translation"/></svg>
+     <div class="exam-entry"><div class="exam-row"><h3>段落翻译<small>中译英</small></h3><div class="exam-points"><b>15</b> 分</div></div>
+      <p>综合教程 U1–U4<span>4 篇 A 课文中选 1 段</span><br>重点复习词汇、短语和句式</p>
+     </div></section><section class="writing">
+     <svg aria-hidden="true" class="exam-art"><use href="#sheet"/></svg>
+     <div class="exam-entry"><div class="exam-row"><h3>写作<small>四级作文</small></h3><div class="exam-points"><b>15</b> 分</div></div>
+      <p>领航课文相关话题<br><span class="topic">大学生活</span>、<span class="topic">节日</span>、<span class="topic">人际关系</span>、<span class="topic">电影</span>、<span class="topic">休闲活动</span></p>
+     </div></section>
+   </div>
+  </div>
+ </dialog><script>document.getElementById('exam-open').onclick=()=>document.getElementById('exam').showModal()</script></body></html>

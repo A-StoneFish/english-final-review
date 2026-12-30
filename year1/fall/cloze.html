@@ -1,0 +1,239 @@
+<!doctype html><html lang="zh-CN"><head>
+   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+   <title>大一上 · 选词填空</title><link rel="icon" href="/fish.svg"><script>(function enter(grade,details,attrs){
+ const key='english:chosen-semester';
+ const path=location.pathname.replace(/index\.html$/,'');
+ if(grade){
+   const nav=performance.getEntriesByType('navigation')[0]?.type;
+   const internal=document.referrer.startsWith(location.origin+'/') &&
+     (document.referrer.startsWith(location.origin+grade) || new URL(document.referrer).pathname==='/');
+   let selected=false;
+   try{selected=sessionStorage.getItem(key)===grade}catch{}
+   if(!internal && !(selected && (nav==='reload'||nav==='back_forward'))){
+     document.documentElement.hidden=true;
+     location.replace('/#'+path);
+     return;
+   }
+   if(path!==location.pathname)history.replaceState(null,'',path+location.search+location.hash);
+ }else{
+   const target=location.hash.slice(1);
+   if(path!==location.pathname || location.hash)history.replaceState(null,'',path+location.search);
+   document.addEventListener('DOMContentLoaded',()=>{
+     for(const link of document.querySelectorAll('.book')){
+       const dir=link.pathname;
+       if(details.includes(target) && target.startsWith(dir))link.href=target;
+       link.addEventListener('click',()=>{try{sessionStorage.setItem(key,dir)}catch{}});
+     }
+   });
+ }
+ const tag=document.createElement('script');
+ for(const [k,v] of Object.entries(attrs))tag.setAttribute(k,v);
+ document.head.appendChild(tag);
+})("/year1/fall/",[],{"src":"https://cloud.umami.is/script.js","data-website-id":"5051e328-f1e5-4256-92c8-b26d43e7c329","data-domains":"english.stonefish.work","data-exclude-search":"true","data-exclude-hash":"true","data-do-not-track":"true","data-fetch-credentials":"omit","data-performance":"false","data-errors":"false"});</script><link rel="stylesheet" href="fresh.css"><link rel="stylesheet" href="reading.css"></head>
+   <body class="study terms workbook"><svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#1c67bc" opacity=".46"/></pattern>
+<pattern id="slots" width="5" height="6" patternUnits="userSpaceOnUse"><path d="M2 0V6" stroke="#1556ae" stroke-width="2.4"/></pattern>
+<pattern id="tape" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(27)"><rect width="12" height="12" fill="#ffe05b"/><rect width="5" height="12" fill="#ffef9b"/></pattern>
+<g id="spark" stroke="#194fa0" fill="#ffdb35" stroke-width="2" stroke-linejoin="round"><path d="M0 -13Q1 0 9 0Q1 0 0 13Q-1 0 -9 0Q-1 0 0 -13"/></g>
+<symbol id="sun" viewBox="0 0 66 62">
+<g stroke-linecap="round" fill="none" stroke="#ffb020" stroke-width="4"><path d="M34 2v6M50 7l-4 5M60 18l-6 3M63 34l-6-1M55 49l-5-4M42 58l-2-6M25 59l2-6M11 51l5-5M3 36l6-1M4 21l6 2M17 7l4 5"/></g><circle cx="33" cy="31" r="19" fill="#ffda2b"/><g stroke="#17498a" fill="none" stroke-width="2.3" stroke-linecap="round"><path d="M26 29v2M40 29v2M29 36q4 4 8-1"/></g><path stroke="#fb7d47" stroke-width="3" stroke-linecap="round" d="M20 34h3M43 34h3"/></symbol>
+<symbol id="fish" viewBox="0 0 64 46"><g stroke="currentColor" stroke-width="3" stroke-linejoin="round" fill="none" stroke-linecap="round"><path d="M14 21Q36 0 56 23Q37 43 14 21L3 32L5 12L14 21M33 13Q29 23 35 32"/><path d="M50 9l2-5M56 13l5-3M44 20v1"/></g></symbol>
+<symbol id="wave" viewBox="0 0 88 30"><path d="M3 9q8 7 16 0q8 7 16 0q8 7 16 0q8 7 16 0q8 7 16 0M19 20q8 7 16 0q8 7 16 0q8 7 16 0" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="tick" viewBox="0 0 32 26"><path d="M3 13Q8 16 12 23Q18 10 29 3" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+<symbol id="playbook" viewBox="0 0 360 223">
+<g stroke="#174d99" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M40 123C24 65 96 27 173 41S336 53 329 127S220 215 104 199Q25 193 40 123" stroke="none" fill="#bdeaff"/>
+<path d="M61 179Q131 143 265 177Q305 192 233 201L105 205Z" stroke="none" fill="url(#grain)"/>
+<path d="M274 117C342 128 316 206 224 195C130 187 37 240 39 170Q41 150 69 151"/>
+<g transform="rotate(-8 155 128)">
+<rect x="65" y="46" width="40" height="19" rx="4" fill="#fff"/>
+<rect x="150" y="47" width="26" height="16" rx="3" fill="#ff7442"/>
+<path d="M182 60V48H234V60M208 48V59" fill="white"/>
+<rect x="58" y="64" width="198" height="123" rx="14" fill="#247cdf"/>
+<rect x="52" y="56" width="197" height="122" rx="13" fill="#ffda42"/>
+<rect x="62" y="67" width="145" height="99" rx="8" fill="#fffef5"/>
+<path fill="#65c3ff" d="M63 89H206V145H63Z" stroke-width="2"/>
+<path d="M64 139H205V145H64Z" fill="#ff7542" stroke="none"/>
+<rect x="77" y="99" width="114" height="35" rx="17" fill="#174c96"/>
+<rect x="107" y="109" width="53" height="15" rx="2" fill="#d8f1ff"/>
+<g fill="#fffef5" stroke-width="2"><circle cx="96" cy="116" r="14"/><circle cx="171" cy="116" r="14"/></g>
+<g stroke-width="4.5"><circle cx="96" cy="116" r="6"/><circle cx="171" cy="116" r="6"/></g>
+<path d="M74 78h26M106 78h7M163 77h31M95 165l4-11h73l4 11" stroke-width="2.4"/>
+<path d="M78 78h17" stroke="#ff7646" stroke-width="7"/>
+<rect x="216" y="108" width="23" height="52" fill="url(#slots)" stroke="none"/>
+<circle cx="227" cy="83" r="9" fill="#ff734d"/>
+<path d="M227 83l5-5"/>
+</g>
+<g transform="rotate(20 256 92)">
+<path d="M219 114V73C219 5 316 5 316 73V114H306V74C306 22 229 22 229 74V114Z" fill="#fff"/>
+<path d="M221 67C223 8 312 9 314 67" stroke-width="15"/><path d="M221 67C223 8 312 9 314 67" stroke="#4db2ff" stroke-width="9"/>
+<path d="M218 92q-18 1-17 28q2 24 20 20M316 92q20 1 18 28q-2 24-20 20" fill="#ffdd50"/>
+<rect x="215" y="86" width="20" height="61" rx="9" fill="#fff"/><rect x="300" y="86" width="20" height="61" rx="9" fill="#fff"/>
+<path d="M222 94v28M312 96v33" stroke="#70c7ff" stroke-width="5"/>
+</g>
+<path d="M34 64L20 52M48 54L39 38M28 83L12 78" stroke="#ff7745" stroke-width="5"/>
+<use href="#spark" x="150" y="26"/><use href="#spark" x="325" y="165"/>
+<path d="M77 31l6-7 6 7 9-10 6 7" stroke="#2685d2"/>
+</g></symbol>
+<symbol id="sheet" viewBox="0 0 360 223">
+<g stroke="#174d99" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="none">
+<path d="M34 131Q13 63 104 43T260 54Q345 84 313 153T144 199Q56 197 34 131Z" stroke="none" fill="#ffed97"/>
+<ellipse cx="183" cy="184" rx="110" ry="22" fill="url(#grain)" stroke="none"/>
+<g transform="rotate(8 174 105)">
+<rect x="89" y="25" width="165" height="177" rx="11" fill="#ff7643"/>
+<rect x="84" y="19" width="165" height="177" rx="11" fill="#62c1ff"/>
+<path d="M97 34H235V153L211 180H97Z" fill="#fffef6"/>
+<path d="M211 180V154H235" fill="#b9dfff"/>
+<path d="M126 42l4-21h21q3-22 21-16q10 3 10 16h21l4 21Z" fill="#ffcf33"/>
+<circle cx="166" cy="16" r="4" fill="white"/>
+<path d="M113 57H164M113 63H144" stroke-width="3.5"/>
+<g fill="#fff" stroke-width="2.6">
+<path id="recordline" d="M115 79h12v11h-12z M139 79h12v11h-12z M163 79h12v11h-12z M187 79h12v11h-12z"/>
+<use href="#recordline" y="24"/><use href="#recordline" y="48"/>
+</g>
+<g fill="#074fa4" stroke="none"><rect x="138" y="79" width="14" height="11"/><rect x="187" y="103" width="12" height="11"/><rect x="115" y="127" width="12" height="11"/></g>
+<path d="M115 154h63M115 162h45" stroke="#82bbee"/>
+<path d="M186 60Q192 61 195 69L216 48" stroke="#ff6839" stroke-width="5"/>
+</g>
+<g transform="translate(277 109) rotate(35)">
+<path d="M-13-59V63L0 92L13 63V-59Z" fill="#ffda40"/>
+<path d="M-13 63l7-4 6 5 6-5 7 4L0 92Z" fill="#fff3c9"/>
+<path d="M-4 82H4L0 92Z" fill="#174d99"/>
+<path d="M-13-60V-74Q-13-80-7-80H7Q13-80 13-74V-60Z" fill="#ff825c"/>
+<path d="M-13-60H13V-47H-13Z" fill="#fff"/>
+<path d="M-6-45V54" stroke="white"/><path d="M6-45V54" stroke="#ff953e"/>
+</g>
+<use href="#spark" x="50" y="115"/><use href="#spark" x="278" y="42"/>
+<path d="M295 154l18 6M303 137l20 1M288 169l9 11" stroke="#ff7342" stroke-width="5"/>
+<path d="M55 51L36 35M72 43L63 22" stroke="#3d9ade" stroke-width="4"/>
+</g></symbol>
+</defs></svg>
+<svg xmlns="http://www.w3.org/2000/svg" class="library" aria-hidden="true"><defs>
+<pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#185895" opacity=".45"/></pattern>
+<symbol id="plane" viewBox="0 0 245 100">
+ <path d="M5 71C53 121 111 40 75 42C40 43 76 115 157 53" fill="none" stroke="#328fda" stroke-width="2.5" stroke-dasharray="6 7" stroke-linecap="round"/>
+ <g stroke="#135393" stroke-width="2.7" stroke-linejoin="round"><path fill="#fff" d="M139 28L239 5L192 79L176 51Z"/><path fill="#84d2ff" d="M163 43L239 5L176 51L169 73Z"/><path fill="#296ec0" d="M169 73L176 51L183 62Z"/></g>
+</symbol>
+<symbol id="terms" viewBox="0 0 230 180">
+ <path fill="#ffd4a4" d="M14 95Q4 41 87 31T212 67Q235 144 147 160T14 95"/><ellipse fill="url(#dots)" cx="106" cy="149" rx="80" ry="14"/>
+ <g stroke="#944720" stroke-linejoin="round" stroke-linecap="round" stroke-width="3" fill="none">
+ <g transform="rotate(-12 104 90)">
+ <path d="M50 39H145L164 60V150H53Q38 150 38 135V52Q38 39 50 39Z" fill="#ff8936"/>
+ <path d="M48 128H161V145H48Q33 136 48 128Z" fill="#fffdfa"/><path d="M55 137H151" stroke="#fcb479" stroke-width="2"/>
+ <path d="M38 133V36Q38 25 50 25H161V126H51Q40 126 38 133Z" fill="#ff9b40"/>
+ <path fill="#ff6f24" d="M38 133V36Q38 25 50 25H57V126H51Q40 126 38 133Z"/>
+ <path d="M39 44H56M39 52H56M39 102H56M39 110H56" stroke="#fff7bc"/>
+ <rect x="70" y="42" width="77" height="55" rx="5" fill="#fffbe4"/>
+ <path d="M82 81L93 55L104 81M86 73H100M128 81V64M127 72C125 55 108 63 111 75Q115 87 127 76" stroke-width="4"/>
+ <path d="M73 110H115" stroke="#fff6b9" stroke-width="4"/>
+ <path fill="#44c59b" d="M81 135V163L93 155L103 163V135Z"/>
+ </g>
+ <g transform="rotate(14 170 117)"><circle cx="170" cy="117" r="38" fill="#ffa12d"/><circle cx="166" cy="114" r="36" fill="#ffda39"/><circle cx="166" cy="114" r="28" stroke="#f29b15" fill="#ffe661"/>
+ <path d="M176 103Q173 98 165 99C151 99 150 112 165 114S181 130 166 130Q159 130 154 126M166 94V135" stroke-width="4"/></g>
+ <path d="M181 43l9-13m0 22 16-6M22 74l-13-8" stroke="#fa7422" stroke-width="4"/>
+ </g><use href="#spark" x="34" y="33"/><use href="#spark" x="208" y="82"/>
+</symbol>
+<symbol id="reading" viewBox="0 0 230 180">
+ <path fill="#b8f1d3" d="M10 101Q3 24 107 26T218 95Q213 152 130 157T10 101"/><ellipse fill="url(#dots)" cx="100" cy="149" rx="84" ry="15"/>
+ <g fill="none" stroke="#136453" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+ <g transform="rotate(8 110 95)">
+ <path fill="#28be8a" d="M14 57Q70 47 108 70Q138 48 204 54L204 143Q144 135 108 157Q66 137 14 147Z"/>
+ <path fill="#d0ffe2" d="M21 51Q70 45 108 70Q135 48 197 48L197 135Q144 129 108 149Q68 131 21 139Z"/>
+ <path fill="#fffefa" d="M26 35Q77 28 108 55Q134 28 190 34V126Q137 121 108 146Q76 121 26 128Z"/>
+ <path d="M108 55V145M40 55Q68 53 89 66" stroke-width="4"/><path d="M41 71Q68 69 91 82M41 83Q68 81 91 94M41 95Q66 93 78 100M41 108Q68 105 91 118M125 113L175 102" stroke="#79bda4"/>
+ <path d="M40 86Q65 81 87 95" stroke="#ffdc48" stroke-width="8" opacity=".64"/>
+ <path fill="#ff7957" d="M43 129V153L53 147L63 154V129"/>
+ </g>
+ <g transform="rotate(-37 152 72)">
+ <rect x="145" y="105" width="15" height="26" fill="#fff"/><rect x="141" y="120" width="23" height="58" rx="9" fill="#ffcc2c"/>
+ <circle cx="152" cy="69" r="46" fill="#32c594"/><circle cx="152" cy="69" r="38" fill="#e2fbff"/>
+ <path d="M131 54L128 81L149 69M131 71L141 63M166 53L179 68M172 60Q158 52 157 66T176 64" stroke-width="4"/>
+ <path d="M166 40Q183 48 183 66M150 98L155 97M147 132V159" stroke="white" stroke-width="5"/>
+ </g><path d="M88 29L82 13M76 36L61 26M194 37L208 27" stroke="#19b883" stroke-width="4"/></g>
+ <use href="#spark" x="17" y="93"/><use href="#spark" x="206" y="63"/>
+</symbol>
+<symbol id="translation" viewBox="0 0 230 180">
+ <ellipse fill="#ffc9c1" cx="117" cy="97" rx="108" ry="63"/><ellipse fill="url(#dots)" cx="112" cy="148" rx="83" ry="15"/>
+ <g fill="none" stroke="#963f42" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.1">
+ <g transform="rotate(-10 75 68)"><path d="M41 32H115Q128 32 128 46V99Q128 115 113 115H65L38 134L43 115Q23 115 23 99V50Q24 32 41 32Z" fill="#fb675c"/>
+ <path d="M36 25H110Q123 25 123 39V92Q123 108 108 108H60L33 127L38 108Q18 108 18 92V43Q19 25 36 25Z" fill="#fffdf5"/>
+ <path d="M49 89L69 45H73L91 89M56 75H85" stroke="#fa5e4f" stroke-width="8"/></g>
+ <g transform="rotate(9 159 113)">
+ <path d="M119 68H195Q211 68 211 84V132Q211 147 196 147L203 165L177 148H119Q102 148 102 131V85Q102 68 119 68" fill="#ed5f5d"/>
+ <path d="M115 62H191Q207 62 207 78V126Q207 141 192 141L199 159L173 142H115Q98 142 98 125V79Q98 62 115 62" fill="#ff8e7f"/>
+ <path d="M152 78L156 85M127 91H179M168 92Q162 115 130 126M137 97Q148 117 176 125" stroke="#fff" stroke-width="6"/></g>
+ <path d="M139 28Q168 18 183 46L169 43M183 46L186 32M87 151Q64 157 53 134L51 148M53 134L67 137" stroke="#235296" stroke-width="4"/>
+ <path d="M11 45L3 36M17 34L13 20M215 81L226 73" stroke="#ff6b56" stroke-width="4"/></g>
+ <use href="#spark" x="117" y="16"/><use href="#spark" x="20" y="143"/>
+</symbol>
+<symbol id="tea" viewBox="0 0 60 70">
+ <g stroke="#154b87" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5">
+ <path fill="#fff" d="M24 36L31 7L51 4L52 9L35 12L29 37Z"/><path fill="white" d="M9 21H50L44 65H16Z"/>
+ <path fill="#ffaf32" d="M11 31H49L44 65H16Z"/><circle cx="39" cy="44" r="11" fill="#fff797"/><path fill="none" stroke="#ffad29" d="M39 37V51M33 40L45 48M33 48L45 40"/>
+ <path stroke="white" d="M18 36L20 51"/><rect x="6" y="18" width="47" height="8" rx="3" fill="#ffe356"/><path fill="#54ce8e" d="M24 17Q6 21 6 5Q20 3 24 17Z"/></g>
+</symbol></defs></svg>
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="tiles" viewBox="0 0 230 180">
+<ellipse cx="118" cy="95" rx="100" ry="61" fill="#ffdfb4" transform="rotate(9 118 95)"/>
+<g stroke="#ac4a12" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <g transform="rotate(-8 117 110)">
+ <rect x="20" y="85" width="188" height="68" rx="11" fill="#ff9639"/>
+ <rect x="20" y="77" width="188" height="68" rx="11" fill="#fff7d8"/>
+ <path d="M80 86v50m65-50v50" stroke-width="2.5" stroke-dasharray="5 6"/>
+ <path d="M35 126l14-32h5l13 32m-26-12h20M190 97c-34-18-37 44 0 27" fill="none" stroke-width="7"/>
+ <path d="M93 128h39" stroke="#ff8736" stroke-width="6"/>
+ </g>
+ <g transform="rotate(10 102 47)">
+ <rect x="71" y="18" width="63" height="61" rx="10" fill="#fb912c"/>
+ <rect x="71" y="11" width="63" height="61" rx="10" fill="#ffcf40"/>
+ <path d="M92 57V26h12c15 0 15 15 0 15H92h14c15 0 15 16 0 16Z" fill="none" stroke-width="6"/>
+ <path d="M79 31V20h10" stroke="#fff" fill="none"/>
+ </g>
+ <path d="M106 86l5 15 8-12" stroke="#12549a" fill="none"/>
+ <path d="M35 30q1 13 12 15-11 3-12 16-2-14-12-16 10-2 12-15Zm161 94q2 14 13 16-10 2-13 15-2-13-13-15 11-2 13-16Z" fill="#ffdb41" stroke="#16559a" stroke-width="2.5"/>
+ <path d="M148 43l14-12m-8 23 18-2m-28 107 15 6" stroke="#ff8531"/>
+</g></symbol>
+<symbol id="match" viewBox="0 0 230 180">
+<ellipse cx="118" cy="98" rx="104" ry="62" fill="#e6d8ff" transform="rotate(-12 118 98)"/>
+<g fill="none" stroke="#55319b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(-9 112 90)">
+ <rect x="33" y="33" width="122" height="127" rx="10" fill="#b791f3"/>
+ <rect x="27" y="25" width="122" height="127" rx="10" fill="#fffdf5"/>
+ <path d="M48 48h67M48 63h48M48 91h56M48 106h36M48 130h45" stroke="#af8dea" stroke-width="6"/>
+ <path d="M64 19v14q0 10 9 10t9-10V16q0-10-14-8-10 1-10 15" stroke="#15509a"/>
+</g>
+<g transform="rotate(13 158 98)">
+ <path d="M110 91h24c-14-35 36-35 23 0h27v24c34-15 34 35 0 22v27h-74v-26c32 13 32-35 0-22Z" fill="#9670d6"/>
+ <path d="M110 84h24c-14-35 36-35 23 0h27v24c34-15 34 35 0 22v27h-74v-26c32 13 32-35 0-22Z" fill="#c8a6ff"/>
+ <path d="M139 119l10 9 19-24" stroke="white" stroke-width="8"/>
+</g>
+<path d="M194 29q1 14 13 17-11 2-13 16-2-14-13-16 11-3 13-17ZM24 109q2 11 11 13-10 2-11 13-1-11-10-13 9-2 10-13Z" fill="#ffda3b" stroke="#12539c" stroke-width="2.5"/>
+<path d="M160 36l6-14m5 21 7-6M21 55l-10-6" stroke="#ff9335"/>
+</g></symbol></svg>
+
+   <div class="desk"><header class="top">
+    <a class="logo" href="./"><svg aria-hidden="true" class=""><use href="#fish"/></svg>大一上复习清单</a>
+    <button class="jump" data-open="guide" aria-haspopup="dialog"><svg aria-hidden="true" class=""><use href="#list"/></svg>使用指南</button>
+    <button class="switch" data-open="jump" aria-haspopup="dialog">切换题型</button>
+   </header>
+   <main><div class="paper">
+    <div class="heading"><svg aria-hidden="true" class="badge"><use href="#tiles"/></svg><div><h1>选词填空</h1><i>Cloze</i></div>
+     <div class="source">阅读实训<strong id="chapter"></strong></div>
+     <button class="stamp" aria-pressed="false">标为已背</button>
+    </div>
+    <nav id="units" aria-label="复习目录"></nav>
+    <div id="workspace"></div>
+   </div></main></div>
+   <dialog id="guide" aria-label="使用指南"><form method="dialog"><button aria-label="关闭">×</button></form><h2>使用指南</h2><p>点题号看搭配和原段，遮住答案后可逐空揭晓。词库收录全部 15 个选项的词义。自测时先选空再选词，每词限用一次。</p>
+    <div class="choices"><button type="button" aria-pressed="true">名词</button><button type="button" aria-pressed="false">动词</button><button type="button" aria-pressed="false">形容词</button><button type="button" aria-pressed="false">副词</button></div><div class="panel" >
+   <p class="lead">先找空格所在的名词短语。</p><ol><li><b>01</b><div><strong>看前面</strong><p>冠词或物主限定词之后，先找这个短语的中心词。</p></div></li><li><b>02</b><div><strong>看后面</strong><p>如果后面已有中心名词，空格可能是修饰语。</p></div></li><li><b>03</b><div><strong>核对单复数</strong><p>结合数量词和谓语形式，排除数不一致的候选词。</p></div></li></ol></div><div class="panel" hidden>
+   <p class="lead">先判断句子里有没有谓语。</p><ol><li><b>01</b><div><strong>找主语</strong><p>划掉插在主语和谓语之间的修饰成分。</p></div></li><li><b>02</b><div><strong>辨形式</strong><p>情态动词后看原形，完成时的助动词后看过去分词。</p></div></li><li><b>03</b><div><strong>查搭配</strong><p>检查后面接宾语还是介词，再代回原句看语义。</p></div></li></ol></div><div class="panel" hidden>
+   <p class="lead">看空格描述的是哪个人或事物。</p><ol><li><b>01</b><div><strong>找名词</strong><p>名词前缺修饰语时，先试形容词。</p></div></li><li><b>02</b><div><strong>看系动词</strong><p>空格接在系动词后时，判断它是否说明主语的状态。</p></div></li><li><b>03</b><div><strong>辨方向</strong><p>结合前后句的转折或并列关系，判断描述是正面还是负面。</p></div></li></ol></div><div class="panel" hidden>
+   <p class="lead">先确认空格要修饰的成分。</p><ol><li><b>01</b><div><strong>试着略读</strong><p>跳过空格后主干完整，可以考虑副词。</p></div></li><li><b>02</b><div><strong>找修饰对象</strong><p>判断它描述动作方式、程度，还是整句的逻辑关系。</p></div></li><li><b>03</b><div><strong>代回检查</strong><p>把候选词和修饰对象一起读，检查语气和程度是否合适。</p></div></li></ol></div></dialog>
+   <dialog id="jump" aria-label="切换题型"><form method="dialog"><button aria-label="关闭">×</button></form><h2>大一上复习清单</h2><nav><a class="listening" href="listening.html" >听力自习室</a><a class="terms" href="cloze.html" aria-current="page">选词填空</a><a class="match" href="matching.html" >段落匹配</a><a class="translation" href="translation.html" >段落翻译</a><a class="writing" href="writing.html" >作文专项</a></nav></dialog>
+
+   <script type="application/json" id="config">{"id":"cloze","items":["U1","U2","U3","U4","U5","U6","U7","U8"],"modes":["填空背诵","选词自测"],"cols":["B 课文原文","填空答案"],"hint":"点题号看搭配和原段，遮住答案后可逐空揭晓。词库收录全部 15 个选项的词义。自测时先选空再选词，每词限用一次。","data":{"U1":[{"id":"cloze-1","title":"在中国读大学","summary":"从校园环境和周边小店，写到日常出行与同学的学习生活。","questions":[{"no":1,"answer":"K","cue":"~ much better","why":"better 在这里描述校园的样子。先想到 look better，再看 campus 是单数。","zh":"v.看起来"},{"no":2,"answer":"H","cue":"browsing, ~","why":"前有 browsing，后有 thinking，中间也用 -ing，图书馆里要专心。","zh":"v.集中注意力"},{"no":3,"answer":"I","cue":"recreational ~","why":"后面举的 tennis courts 是网球场，属于娱乐设施。","zh":"n.设施"},{"no":4,"answer":"B","cue":"a regular ~","why":"regular 在这里是“常去的”，小吃街是一个聚会地点。","zh":"n.常去的地方"},{"no":5,"answer":"E","cue":"~ Chinese foods","why":"修饰 foods，authentic 形容地方菜时译成“地道的”。","zh":"adj.地道的"},{"no":6,"answer":"L","cue":"~ with students","why":"店主用英语和学生交谈，talk with sb.。前面已有 are，这里用分词。","zh":"v.交谈"},{"no":7,"answer":"F","cue":"~ drinking","why":"enjoy 后接动名词，别把 drinking 改成不定式。","zh":"v.喜欢"},{"no":8,"answer":"O","cue":"~ the scenery","why":"欣赏沿途风景用 appreciate the scenery，while 后省去了主语和 be。","zh":"v.欣赏"},{"no":9,"answer":"N","cue":"exercises ~","why":"空格修饰做运动的状态，跳舞、练气功都做得很有活力。","zh":"adv.充满活力地"},{"no":10,"answer":"J","cue":"~ various certificates","why":"strive to 后接动词原形，证书是努力获得的成果。","zh":"v.获得"}],"text":"Going to college can be an incredible experience. The campus is safe, clean, and tidy, which {{1}} much better than in the picture. There is a public library that I love to go to and enjoy most of my quiet time there, browsing, {{2}}, and thinking long and hard.\n\nThe campus is well-designed, with essential amenities such as classrooms, labs, and recreational {{3}} like tennis courts within easy reach. Besides, the snack street near the campus, a regular {{4}} among international students, offers a lively culinary experience with a variety of {{5}} Chinese foods. The local shopkeepers are nice and friendly, {{6}} with students in plain English.\n\nI {{7}} drinking black coffee and have found the best coffee shop around the campus. Students can go to the nearest supermarkets, shopping malls, and markets by riding a shared bike, taking a bus, or walking for 10 minutes while {{8}} the scenery of other universities on the way.\n\nI go to the nearest supermarket, eating, shopping, and cutting my hair. Outside the mall, elderly Chinese people are doing popular physical exercises {{9}}, such as dancing, tapping exercises, and qigong.\n\nChinese students are hardworking and talented, striving to {{10}} various certificates. There is a lot for me to learn from my Chinese classmates. In a word, the campus life in China is colorful and fascinating.","bank":{"A":"diversifying","B":"hangout","C":"jogging","D":"watched","E":"authentic","F":"enjoy","G":"independently","H":"concentrating","I":"facilities","J":"acquire","K":"looks","L":"talking","M":"consisting","N":"vigorously","O":"appreciating"},"gloss":{"A":"v.使多样化","B":"n.常去的地方","C":"n.慢跑","D":"v.观看了","E":"adj.地道的","F":"v.喜欢","G":"adv.独立地","H":"v.集中注意力","I":"n.设施","J":"v.获得","K":"v.看起来","L":"v.交谈","M":"v.由……组成","N":"adv.充满活力地","O":"v.欣赏"},"translations":["上大学可以是一次很棒的经历。校园安全、干净、整洁，看上去比照片里好得多。我喜欢去公共图书馆，在那里静静地翻书、专心阅读、深入思考。","校园布局合理，教室、实验室以及网球场等娱乐设施都很近。附近的小吃街是留学生常去的地方，有各种地道的中国美食。店主热情友好，会用简单的英语和学生交谈。","我爱喝黑咖啡，还找到了校园附近最好的咖啡店。骑共享单车、坐公交或者步行十分钟就能到附近的超市、商场和市场，沿途还能欣赏其他大学的风景。","我到最近的超市去，也在那里吃饭、购物、理发。商场外，老人们正活力十足地跳舞、做拍打操、练气功。","中国同学勤奋又有才华，努力考取各种证书。我有很多地方可以向他们学习。总之，中国的校园生活丰富多彩，令人着迷。"]}],"U2":[{"id":"cloze-2","title":"广场舞为什么流行","summary":"从场地、费用和道具，写到参与人群及运动与社交的好处。","questions":[{"no":1,"answer":"N","cue":"beloved ~","why":"a 后面要接可数名词，广场舞是一种消遣。popularity 表示受欢迎程度。","zh":"n.消遣活动"},{"no":2,"answer":"K","cue":"~ to people’s","why":"cater to one’s needs 表示满足某人的需要，两个 to 中间放动词原形。","zh":"v.满足需要"},{"no":3,"answer":"H","cue":"squares, ~","why":"和公园、街区并列的是公共场所，注意复数。","zh":"n.广场"},{"no":4,"answer":"D","cue":"membership ~","why":"charge 后面说收费，membership fee 就是会费。","zh":"n.费用"},{"no":5,"answer":"E","cue":"~ like fans","why":"看举例的扇子和手绢，它们都是跳舞用的道具。","zh":"n.配件、道具"},{"no":6,"answer":"F","cue":"or ~ women","why":"和 middle-aged 并列，用形容词说明这群女性的身份。","zh":"adj.退休的"},{"no":7,"answer":"L","cue":"~ age and gender","why":"主语 it 指广场舞，越来越多人参与说明它跨越了年龄和性别的限制。","zh":"v.超越"},{"no":8,"answer":"O","cue":"at ~ times","why":"后面每天两次，说明在约好的固定时间集合。","zh":"adj.指定的"},{"no":9,"answer":"B","cue":"~ function","why":"紧跟 brain health，指大脑的认知功能。","zh":"adj.认知的"},{"no":10,"answer":"I","cue":"~ music","why":"dance to music 是跟着音乐跳舞，upbeat 表示曲调欢快。","zh":"adj.欢快的"}],"text":"Square dancing has become a widespread and beloved {{1}} that appeals to various age groups across China. It aims to {{2}} to people’s social and physical exercise needs. People dance in open public spaces such as parks, squares, {{3}}, and neighborhoods. Participating in square dancing is generally free, although some groups might charge membership {{4}} for sound equipment or {{5}} like fans or handkerchiefs.\n\nTypically, dancers consist of middle-aged or {{6}} women. With the popularity of square dancing, it gradually {{7}} age and gender. These groups gather regularly in every public space at {{8}} times twice a day to enjoy not only physical exercise but also social interactions. Moreover, square dancing improves brain health and {{9}} function.\n\nNowadays, square dancing has become a vibrant part of community life, providing a platform for citizens to build up their bodies. In large parks and smaller spaces, thousands of people are dancing to {{10}} music in the morning and at night.","bank":{"A":"synchronizing","B":"cognitive","C":"restrain","D":"fee","E":"accessories","F":"retired","G":"popularity","H":"plazas","I":"upbeat","J":"excessive","K":"cater","L":"transcends","M":"maximum","N":"pastime","O":"designated"},"gloss":{"A":"v.使同步","B":"adj.认知的","C":"v.约束","D":"n.费用","E":"n.配件、道具","F":"adj.退休的","G":"n.流行、受欢迎","H":"n.广场","I":"adj.欢快的","J":"adj.过度的","K":"v.满足需要","L":"v.超越","M":"n.最大值","N":"n.消遣活动","O":"adj.指定的"},"translations":["广场舞是一项广受喜爱的休闲活动，在中国各年龄层都有爱好者。它能满足社交和锻炼的需要。人们在公园、广场、小区等露天公共场所跳舞。参加通常免费，有些团体会收取会费，用来购置音响或扇子、手绢等道具。","舞者通常是中年或退休女性。随着广场舞流行，年龄和性别逐渐不再是限制。大家每天在固定时段聚两次，既锻炼也交友。广场舞还有益于大脑健康和认知功能。","如今广场舞已成为社区生活中充满活力的一部分，给市民提供了强身健体的平台。无论大公园还是小场地，早晚都有许多人伴着欢快的音乐跳舞。"]}],"U3":[{"id":"cloze-3","title":"屠呦呦与青蒿素","summary":"从求医经历到反复试验，最后写她成名后仍专注研究。","questions":[{"no":1,"answer":"J","cue":"~ discovery","why":"获奖的发现具有开创性。groundbreaking 常用来修饰重大突破。","zh":"adj.开创性的"},{"no":2,"answer":"F","cue":"~ used to treat","why":"逗号后用复数名词概括前面两种物质，used to treat 说明这些化合物的用途。","zh":"n.化合物"},{"no":3,"answer":"L","cue":"~ her to","why":"早年患病激励她学医，inspire sb. to do 表示激励某人做某事。","zh":"v.激励了"},{"no":4,"answer":"H","cue":"solid ~","why":"为日后成功打基础，固定搭配 a solid foundation for。","zh":"n.基础"},{"no":5,"answer":"B","cue":"~ compounds","why":"从传统中医药获取灵感，所以试验的是草药化合物。","zh":"adj.草药的"},{"no":6,"answer":"A","cue":"~ its effectiveness","why":"首次试验的目的在于验证效果，to 后接动词原形。","zh":"v.验证"},{"no":7,"answer":"C","cue":"fraught with ~","why":"be fraught with 表示充满，多接困难或挑战。","zh":"n.挑战"},{"no":8,"answer":"D","cue":"~ their research","why":"主语是资源与设备的缺乏，对研究产生阻碍，用过去式。","zh":"v.阻碍了"},{"no":9,"answer":"E","cue":"under ~ conditions","why":"下文写个人牺牲，说明当时的实验条件有危险。","zh":"adj.危险的"},{"no":10,"answer":"G","cue":"low ~","why":"keep a low profile 是保持低调，和前面的 fame 构成反差。","zh":"n.形象、姿态"}],"direction":"Read the passage and select one word for each blank from the word bank. You may not use any of the words more than once.","text":"Tu Youyou, a Chinese phytochemist, won the Nobel Prize in Physiology or Medicine in 2015 for her {{1}} discovery of artemisinin and dihydroartemisinin, {{2}} used to treat malaria. Tu was born in 1930 in Zhejiang Province, China, and her early struggle with tuberculosis {{3}} her to pursue medicine. She studied at Beijing Medical College, where she gained a solid {{4}} for future success.\n\nTu drew inspiration from traditional Chinese medicine and tested numerous {{5}} compounds but initially faced unsatisfactory results. She even volunteered for the first human trial to {{6}} its effectiveness. Tu’s journey was fraught with {{7}}. In the 1970s, the lack of resources and facilities {{8}} their research, but Tu and her team persevered. They experimented under {{9}} conditions, making significant personal sacrifices.\n\nDespite her fame, Tu keeps a low {{10}} and continues to focus on improving her work. In 2019, she reaffirmed artemisinin as a vital tool against malaria, the world’s leading insect-borne infectious disease.","bank":{"A":"verify","B":"herbal","C":"challenges","D":"hindered","E":"hazardous","F":"compounds","G":"profile","H":"foundation","I":"shaping","J":"groundbreaking","K":"homeland","L":"inspired","M":"specifically","N":"initially","O":"sanitation"},"gloss":{"A":"v.验证","B":"adj.草药的","C":"n.挑战","D":"v.阻碍了","E":"adj.危险的","F":"n.化合物","G":"n.形象、姿态","H":"n.基础","I":"v.塑造","J":"adj.开创性的","K":"n.故乡","L":"v.激励了","M":"adv.专门地","N":"adv.起初","O":"n.环境卫生"},"translations":["中国植物化学家屠呦呦因开创性地发现青蒿素和双氢青蒿素而获 2015 年诺贝尔生理学或医学奖，这两种化合物用于治疗疟疾。她 1930 年出生于浙江，早年患结核病的经历激励她学医。在北京医学院的学习为她日后的成功打下了坚实基础。","屠呦呦从中医药中获得启发，试验了大量草药化合物，起初结果并不理想。为验证疗效，她甚至自愿参加首次人体试验。研究之路充满挑战。上世纪七十年代，资源和设备匮乏阻碍了研究，但团队没有放弃。他们在危险的条件下坚持试验，作出了巨大的个人牺牲。","尽管声名远扬，屠呦呦依然低调，专心改进工作。2019 年她重申，青蒿素是对抗疟疾的重要工具，疟疾是全球主要的虫媒传染病。"]}],"U4":[{"id":"cloze-4","title":"亲近自然的十个好处","summary":"从放松心情、陪伴家人到户外活动和观赏风景，按顺序列举十点。","questions":[{"no":1,"answer":"B","cue":"feel ~","why":"和 connected 并列，grounded 在这里表示内心踏实。","zh":"adj.踏实安定的"},{"no":2,"answer":"J","cue":"not ~ tasks","why":"远足和骑车是乐趣，和让人精疲力尽的苦差事形成对比。","zh":"adj.累人的"},{"no":3,"answer":"G","cue":"~ feelings","why":"与 reduces stress 并列，焦虑是需要缓解的感受。","zh":"v.缓解"},{"no":4,"answer":"O","cue":"look back on ~","why":"空格修饰回忆往事的方式，温馨的家庭记忆让人心怀柔情。","zh":"adv.满怀温情地"},{"no":5,"answer":"I","cue":"a form of ~","why":"宁静让人放松，相当于一种疗愈。","zh":"n.疗愈、治疗"},{"no":6,"answer":"K","cue":"~ of chickens","why":"一群鸡用 a flock of，flock 也可以指一群鸟。","zh":"n.一群"},{"no":7,"answer":"C","cue":"can ~","why":"情态动词后放动词原形，孩子在自然中茁壮成长。","zh":"v.茁壮成长"},{"no":8,"answer":"D","cue":"~ kids","why":"让孩子走出家门，针对的是平时久坐少动的孩子。","zh":"adj.久坐少动的"},{"no":9,"answer":"N","cue":"~ the scenery","why":"without 后面有 buildings，楼房会挡住景色，用现在分词。","zh":"v.遮挡"},{"no":10,"answer":"L","cue":"~ into nature","why":"venture into 表示大胆走进某个地方。","zh":"v.大胆走进"}],"text":"Living close to nature can make life better in many ways. Here are 10 good things about living close to nature.\n\nFirst, it helps you feel {{1}} and connected to the earth. Second, outdoor activities like hiking and biking are enjoyable, not {{2}} tasks. Third, nature reduces stress and helps {{3}} feelings of anxiety. Fourth, it promotes quality family time, creating memories that you look back on {{4}}. Fifth, nature provides a form of {{5}} by offering peace and quietness. Sixth, it inspires new hobbies, such as raising a(n) {{6}} of chickens or gardening. Seventh, children can {{7}} in nature. It’s more important than ever to get {{8}} kids outside and close to nature. Eighth, living close to nature encourages more exercise, promoting our health. Ninth, it provides beautiful sky views without buildings {{9}} the scenery.\n\nLastly, when you {{10}} into nature, you experience the gorgeous beauty of sunrises and starry nights. These benefits make living close to nature a truly rewarding experience.","bank":{"A":"affinity","B":"grounded","C":"thrive","D":"sedentary","E":"straps","F":"overwhelmed","G":"alleviate","H":"frustrating","I":"therapy","J":"grueling","K":"flock","L":"venture","M":"skunk","N":"obstructing","O":"fondly"},"gloss":{"A":"n.亲近感","B":"adj.踏实安定的","C":"v.茁壮成长","D":"adj.久坐少动的","E":"n.带子","F":"adj.不堪重负的","G":"v.缓解","H":"adj.令人沮丧的","I":"n.疗愈、治疗","J":"adj.累人的","K":"n.一群","L":"v.大胆走进","M":"n.臭鼬","N":"v.遮挡","O":"adv.满怀温情地"},"translations":["贴近大自然能从很多方面改善生活。以下是十个好处。","第一，让人内心踏实，与大地相连。第二，远足和骑车是乐趣，不是苦差事。第三，大自然减轻压力，缓解焦虑。第四，和家人共度美好时光，留下温馨的回忆。第五，宁静能疗愈身心。第六，培养养鸡、园艺等新爱好。第七，孩子能在自然中茁壮成长。如今尤其要让久坐的孩子走到户外。第八，促进锻炼，有益健康。第九，没有建筑遮挡，可以尽览美丽的天空。","最后，走进自然就能领略日出和繁星之夜的美。这些好处让亲近自然成为真正有收获的体验。"]}],"U5":[{"id":"cloze-5","title":"当代中国的生活切片","summary":"从高铁、探月和共享出行，看到现代科技与传统生活并存。","questions":[{"no":1,"answer":"O","cue":"track ~","why":"与 speed 并列的另一项高铁指标是线路总里程。","zh":"n.里程"},{"no":2,"answer":"A","cue":"bullet trains ~","why":"后面是京沪线路和速度，用现在分词形容列车飞驰。","zh":"v.飞驰"},{"no":3,"answer":"C","cue":"lunar ~","why":"能着陆采样的是月球探测器，lunar 修饰设备名。","zh":"n.探测器"},{"no":4,"answer":"G","cue":"South Pole-Aitken ~","why":"月球地名“南极—艾特肯盆地”，注意词库里的大写 B。","zh":"n.盆地"},{"no":5,"answer":"K","cue":"~ rocks","why":"前面提到月球内部活动，和它相关的是火山岩。","zh":"adj.火山的"},{"no":6,"answer":"M","cue":"a quick ~","why":"骑共享单车出去转一圈，用表示短途出游的可数名词。","zh":"n.短途出游"},{"no":7,"answer":"E","cue":"As ~ increases","why":"会推高城市交通需求的社会进程是城市化。","zh":"n.城市化"},{"no":8,"answer":"J","cue":"~ dining","why":"这里说餐饮体验，lavish 形容吃得丰盛、讲究。","zh":"adj.丰盛奢华的"},{"no":9,"answer":"L","cue":"in ~","why":"体验乡村文化的住宿地点是民宿，词库给的是复数。","zh":"n.民宿"},{"no":10,"answer":"D","cue":"from a(n) ~","why":"buy sth. from sb.，手工饺子是向摊贩买的。","zh":"n.摊贩"}],"direction":"Read the passage and select one word for each blank from the word bank. You may not use any of the words more than once.","text":"From groundbreaking technological advancements to unique social dynamics, China continues to shape global trends in unexpected ways.\n\nChinese high-speed rail leads globally in speed and track {{1}}, with bullet trains {{2}} on the Beijing-to-Shanghai route reaching speeds of 350 kilometers per hour.\n\nChina’s Chang’e-6 lunar {{3}} landed in the moon’s South Pole-Aitken {{4}} and collected the first samples from the far side of the moon, which may reveal the moon’s young state when its internal activity can produce {{5}} rocks.\n\nThe sharing economy in China is extensive, with QR codes facilitating the sharing of bikes, scooters, cars, and even umbrellas. With one little scan, you are off on your shared bike for a quick {{6}}. As {{7}} increases, the demand for convenient and green transportation solutions will only rise.\n\nLife in China blends modern and traditional lifestyles, offering both {{8}} dining and rural cultural experiences in {{9}}. In big cities, you can see a driverless car zoom by and also buy handmade dumplings from a(n) {{10}} for less than one U.S. dollar.","bank":{"A":"hurtling","B":"maritime","C":"probe","D":"vendor","E":"urbanization","F":"forefront","G":"Basin","H":"Radar","I":"initiative","J":"lavish","K":"volcanic","L":"homestays","M":"jaunt","N":"healthcare","O":"mileage"},"gloss":{"A":"v.飞驰","B":"adj.海事的","C":"n.探测器","D":"n.摊贩","E":"n.城市化","F":"n.最前沿","G":"n.盆地","H":"n.雷达","I":"n.倡议","J":"adj.丰盛奢华的","K":"adj.火山的","L":"n.民宿","M":"n.短途出游","N":"n.医疗保健","O":"n.里程"},"translations":["从突破性的技术进步到独特的社会变化，中国不断以出人意料的方式影响全球趋势。","中国高铁的速度和线路里程居世界前列，京沪线上飞驰的列车时速可达 350 公里。","中国嫦娥六号月球探测器在月球南极—艾特肯盆地着陆，首次采集月球背面样品，这些样品可能揭示月球早期内部活动能形成火山岩时的状况。","中国的共享经济覆盖面广，扫码就能租自行车、滑板车、汽车，甚至雨伞。轻轻一扫就能骑共享单车短途出游。随着城市化推进，便捷、绿色的交通需求会继续增加。","中国生活融合了现代与传统，既有丰盛的餐饮，也能住进民宿体验乡村文化。在大城市，既能看到无人车飞驰，也可以花不到一美元从小贩那里买到手工饺子。"]}],"U6":[{"id":"cloze-6","title":"如何管好自己的钱","summary":"先盘点收支，再制定预算、留出应急金并逐步还债。","questions":[{"no":1,"answer":"C","cue":"seem ~","why":"后面说分步做会有帮助，说明整件事乍看让人望而却步。","zh":"adj.令人望而却步的"},{"no":2,"answer":"D","cue":"adjusting your ~","why":"第一步是调整看待金钱的方式，先从心态入手。","zh":"n.思维方式"},{"no":3,"answer":"E","cue":"mental ~","why":"take an inventory of 是盘点，mental 表示在脑中完成。","zh":"n.清单、盘点"},{"no":4,"answer":"G","cue":"~ your income","why":"后面列出三种去向，预算的作用是分配收入。","zh":"v.分配"},{"no":5,"answer":"H","cue":"Monitoring your ~","why":"下文接 cut back on excessive spending，要先跟踪支出。","zh":"n.支出"},{"no":6,"answer":"J","cue":"~ your habits","why":"realign A with B 把 A 重新调整到与 B 一致。","zh":"v.重新调整"},{"no":7,"answer":"L","cue":"~ on your money","why":"embark on a journey 表示开始一段旅程。","zh":"v.开始着手"},{"no":8,"answer":"M","cue":"~ the temptation","why":"应急金分开放是为了抑制挪用的冲动。","zh":"v.抑制"},{"no":9,"answer":"N","cue":"~, such as a tax","why":"看退税和奖金这两个例子，它们都是额外得到的一笔钱。","zh":"n.意外之财"},{"no":10,"answer":"O","cue":"~ approach","why":"修饰还债的方法，有条不紊地还款能加快进度。","zh":"adj.有条理的"}],"direction":"Read the passage and select one word for each blank from the word bank. You may not use any of the words more than once.","text":"Effective money management requires a well-thought-out strategy that encompasses budgeting, saving, debt reduction, and investment. Money management can often seem {{1}}, but taking it one step at a time can help. Start by adjusting your {{2}} and taking a mental {{3}} of your current financial status. Examine your spending habits, savings practices, and your level of comfort with financial concepts.\n\nCreate a budget to {{4}} your income into necessities, wants, and savings. Monitoring your {{5}} can provide insights that may motivate you to cut back on excessive spending and {{6}} your habits with your financial goals. It will provide you with better control and peace of mind regarding your finances.\n\nWhen you {{7}} on your money management journey, it’s essential to separate funds for bills and budgeted expenses from your emergency savings to {{8}} the temptation to use emergency funds for non-urgent matters. Consider using a(n) {{9}}, such as a tax refund or work bonus, to reduce balances significantly. A(n) {{10}} approach to debt repayment can expedite your journey to becoming debt-free.","bank":{"A":"proceeding","B":"exponentially","C":"daunting","D":"mindset","E":"inventory","F":"remainders","G":"allocate","H":"expenditure","I":"disheartened","J":"realign","K":"terminologies","L":"embark","M":"curb","N":"windfall","O":"methodical"},"gloss":{"A":"v.继续进行","B":"adv.呈指数地","C":"adj.令人望而却步的","D":"n.思维方式","E":"n.清单、盘点","F":"n.剩余部分","G":"v.分配","H":"n.支出","I":"adj.灰心的","J":"v.重新调整","K":"n.术语体系","L":"v.开始着手","M":"v.抑制","N":"n.意外之财","O":"adj.有条理的"},"translations":["有效理财需要周密安排预算、储蓄、减债和投资。理财看似艰巨，但一步步来就容易些。先调整心态，在脑中盘点目前的财务状况。看看消费习惯、储蓄方式以及自己对理财概念的熟悉程度。","制定预算，把收入分给必需开支、想要的东西和储蓄。跟踪支出能帮助你发现问题，减少过度消费，重新调整习惯以配合理财目标。这样更能掌控财务，心里也更踏实。","开始理财时，要把账单和预算内支出与应急储蓄分开，减少挪用应急金的诱惑。退税、工作奖金等意外收入可用来大幅降低欠款。有条理地还款能让你更快摆脱债务。"]}],"U7":[{"id":"cloze-7","title":"职业教育走向海外","summary":"从鲁班工坊和蒙内铁路看职业院校如何培养当地技术人才。","questions":[{"no":1,"answer":"B","cue":"~ education","why":"下一句完整出现 vocational education，前后说的是同一种教育。","zh":"adj.职业的"},{"no":2,"answer":"H","cue":"~ its efforts","why":"redouble one’s efforts 表示加倍努力，will 后接原形。","zh":"v.加倍"},{"no":3,"answer":"F","cue":"Since the ~","why":"since 指向倡议开始的时间，the inception of 表示……的开端。","zh":"n.开端"},{"no":4,"answer":"K","cue":"~ master","why":"修饰鲁班擅长的技艺，wood 和 craft 合在一起就是木工技艺。","zh":"n.木工技艺"},{"no":5,"answer":"I","cue":"~ project","why":"重要的代表性工程叫 flagship project，即旗舰项目。","zh":"adj.旗舰的"},{"no":6,"answer":"C","cue":"~ move","why":"这里的 move 是举措，解决企业实际需求说明它很务实。","zh":"adj.务实的"},{"no":7,"answer":"L","cue":"~ technical and cultural","why":"It 是单数主语，后面列出技术和文化两类交流，要用第三人称单数动词。","zh":"v.涵盖"},{"no":8,"answer":"O","cue":"includes a(n) ~","why":"后面说学生能获得真实工作经验，指跟岗学习的学徒培训。","zh":"n.学徒期、学徒培训"},{"no":9,"answer":"A","cue":"~ students","why":"和培养专业人才并列，aim to 后接动词原形，表示让学生具备能力。","zh":"v.使有能力"},{"no":10,"answer":"N","cue":"each ~ of","why":"each 后接单数，a batch of students 是一批学生。","zh":"n.一批"}],"text":"China has actively expanded its {{1}} education to align with the demands of enterprises in recent years. The country will {{2}} its efforts to improve vocational education. Since the {{3}} of the Belt and Road Initiative, more than 400 higher vocational colleges in China and foreign educational institutions have collaborated, with Luban Workshops established in over 20 countries. Named after Lu Ban, an ancient Chinese {{4}} master, these workshops offer vocational skills training for local communities.\n\nIn 2017, the Mombasa-Nairobi Railway, a Belt and Road {{5}} project, officially opened to traffic. Two vocational colleges from Liaoning sent staff to Kenya and helped train over 300 railway talents.\n\nVocational education exchange is a(n) {{6}} move to meet enterprise development needs in the context of economic globalization. It {{7}} technical and cultural exchange, promoting development in China and the Belt and Road participating countries. One program includes a(n) {{8}} that allows students to gain real-world experience. These initiatives aim to {{9}} students and produce skilled professionals, with each {{10}} of students benefiting from these programs.","bank":{"A":"empower","B":"vocational","C":"pragmatic","D":"elderly","E":"maintenance","F":"inception","G":"forging","H":"redouble","I":"flagship","J":"collaborated","K":"woodcraft","L":"encompasses","M":"boomed","N":"batch","O":"apprenticeship"},"gloss":{"A":"v.使有能力","B":"adj.职业的","C":"adj.务实的","D":"adj.年长的","E":"n.维护","F":"n.开端","G":"v.锻造、建立","H":"v.加倍","I":"adj.旗舰的","J":"v.合作过","K":"n.木工技艺","L":"v.涵盖","M":"v.迅速发展","N":"n.一批","O":"n.学徒期、学徒培训"},"translations":["近年来，中国积极扩大职业教育，满足企业需求。中国将加倍努力提升职教水平。自“一带一路”倡议提出以来，中国已有四百多所高职院校与国外教育机构合作，在二十多个国家设立了鲁班工坊。这些工坊以中国古代木工大师鲁班命名，面向当地社区开展职业技能培训。","2017 年，“一带一路”旗舰项目蒙内铁路正式通车。辽宁两所职业院校派人到肯尼亚，帮助培养了三百多名铁路人才。","在经济全球化背景下，职教交流是满足企业发展需求的务实举措。它涵盖技术与文化交流，促进中国及共建国家的发展。其中一个项目设置学徒培训，让学生获得实践经验。这些举措旨在提升学生能力、培养专业人才，让一批又一批学生受益。"]}],"U8":[{"id":"cloze-8","title":"走进数字藏经洞","summary":"实地参观受限，数字重建让人看到藏经洞的陈设、历史和光影。","questions":[{"no":1,"answer":"G","cue":"the ~ of","why":"experience the majesty of 表示亲身感受某物的壮美。","zh":"n.壮丽、宏伟"},{"no":2,"answer":"L","cue":"Dunhuang ~","why":"这一空记 Dunhuang frescoes。第 4 空同样译成壁画，搭配的是墙壁和故事。","zh":"n.湿壁画、壁画"},{"no":3,"answer":"E","cue":"~ pose","why":"形容彩塑的姿态，meditative 指沉思或禅定。","zh":"adj.沉思的、禅定的"},{"no":4,"answer":"F","cue":"display ~","why":"墙上展示能讲故事的壁画。这里记 walls display murals，和第 2 空成对记。","zh":"n.壁画"},{"no":5,"answer":"M","cue":"~ on the west wall","why":"西墙上记录人物生平的石碑用 stele，比泛指纪念建筑的 monument 更具体。","zh":"n.石碑"},{"no":6,"answer":"C","cue":"~ restoration","why":"寺院中修复的对象是经书，sutra 作定语修饰 restoration。","zh":"n.佛经"},{"no":7,"answer":"N","cue":"~ and rediscovery","why":"先封闭后重见天日，两个名词用 and 并列。","zh":"n.封闭、封存"},{"no":8,"answer":"B","cue":"~ the caves","why":"后文连续出现 sunlight 和 lighting，说明这里要表达照亮洞窟。","zh":"v.照亮"},{"no":9,"answer":"J","cue":"~ in the sunlight","why":"bask in the sunlight 表示沐浴在阳光下，would 后接原形。","zh":"v.沐浴在阳光下"},{"no":10,"answer":"K","cue":"~ lighting","why":"while 表示对比，数字场景阳光充足，真洞窟为保护壁画要保持暗光。","zh":"adj.柔和昏暗的"}],"direction":"Read the passage and select one word for each blank from the word bank. You may not use any of the words more than once.","text":"The Mogao Caves have fascinated historians and art lovers for over a century. However, the difficult journey through the Gobi Desert and strict preservation rules limit visitor numbers, making it hard for many enthusiasts to experience the {{1}} of the Dunhuang {{2}} firsthand.\n\nTo tackle accessibility issues, the Dunhuang Academy launched the Digital Library Cave. In the heart of Cave 17 sits a painted statue of Hongbian in a(n) {{3}} pose. The cave walls behind him display {{4}} that narrate various stories and a(n) {{5}} on the west wall provides insights into his heritage. Additionally, the digital representation includes a reconstruction of the Sanjie Temple, linked to a 10th-century {{6}} restoration project.\n\nThe digital experience transforms visitors into time-traveling explorers, allowing them to witness the cave’s {{7}} and rediscovery. The project utilizes high-definition digital scanning and advanced rendering techniques to realistically {{8}} the caves, mimicking how the interiors would {{9}} in the sunlight while the actual caves are kept in {{10}} lighting to preserve the integrity of the murals.","bank":{"A":"pagodas","B":"illuminate","C":"sutra","D":"archaeology","E":"meditative","F":"murals","G":"majesty","H":"monument","I":"coinciding","J":"bask","K":"subdued","L":"frescoes","M":"stele","N":"sealing","O":"meticulous"},"gloss":{"A":"n.宝塔","B":"v.照亮","C":"n.佛经","D":"n.考古学","E":"adj.沉思的、禅定的","F":"n.壁画","G":"n.壮丽、宏伟","H":"n.纪念碑","I":"v.同时发生","J":"v.沐浴在阳光下","K":"adj.柔和昏暗的","L":"n.湿壁画、壁画","M":"n.石碑","N":"n.封闭、封存","O":"adj.一丝不苟的"},"translations":["一个多世纪以来，莫高窟一直吸引着历史学家和艺术爱好者。然而穿越戈壁的旅途艰难，文物保护规定又很严格，参观人数受限，许多爱好者难以亲身领略敦煌壁画的壮美。","为让更多人有机会参观，敦煌研究院推出了数字藏经洞。第 17 窟中央有一尊洪辩禅定姿态的彩塑。身后墙上的壁画讲述着不同的故事，西壁的石碑则让人了解他的生平。数字场景还复原了与十世纪佛经修复工程有关的三界寺。","数字体验让参观者仿佛穿越时空，目睹洞窟的封闭与重新发现。项目通过高清扫描和先进渲染真实再现洞内光照，模拟阳光洒入的情景，而真实洞窟为保护壁画一直保持暗淡的光线。"]}]}}</script>
+   <script src="notebook.js"></script><script src="reading.js"></script></body></html>

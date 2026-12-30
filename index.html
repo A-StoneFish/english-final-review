@@ -4,10 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#dbf3ff">
-<title>期末英语复习清单</title>
-<meta name="description" content="免费复习期末英语五大题型，听力、专业术语、阅读理解、段落翻译和作文。">
+<title>选择学期 · 期末英语复习清单</title><link rel="icon" href="/fish.svg"><script>(function enter(grade,details,attrs){
+ const key='english:chosen-semester';
+ const path=location.pathname.replace(/index\.html$/,'');
+ if(grade){
+   const nav=performance.getEntriesByType('navigation')[0]?.type;
+   const internal=document.referrer.startsWith(location.origin+'/') &&
+     (document.referrer.startsWith(location.origin+grade) || new URL(document.referrer).pathname==='/');
+   let selected=false;
+   try{selected=sessionStorage.getItem(key)===grade}catch{}
+   if(!internal && !(selected && (nav==='reload'||nav==='back_forward'))){
+     document.documentElement.hidden=true;
+     location.replace('/#'+path);
+     return;
+   }
+   if(path!==location.pathname)history.replaceState(null,'',path+location.search+location.hash);
+ }else{
+   const target=location.hash.slice(1);
+   if(path!==location.pathname || location.hash)history.replaceState(null,'',path+location.search);
+   document.addEventListener('DOMContentLoaded',()=>{
+     for(const link of document.querySelectorAll('.book')){
+       const dir=link.pathname;
+       if(details.includes(target) && target.startsWith(dir))link.href=target;
+       link.addEventListener('click',()=>{try{sessionStorage.setItem(key,dir)}catch{}});
+     }
+   });
+ }
+ const tag=document.createElement('script');
+ for(const [k,v] of Object.entries(attrs))tag.setAttribute(k,v);
+ document.head.appendChild(tag);
+})("",["/year1/fall/listening.html","/year1/fall/cloze.html","/year1/fall/matching.html","/year1/fall/translation.html","/year1/fall/writing.html","/year2/fall/listening.html","/year2/fall/terms.html","/year2/fall/reading.html","/year2/fall/translation.html","/year2/fall/writing.html"],{"src":"https://cloud.umami.is/script.js","data-website-id":"5051e328-f1e5-4256-92c8-b26d43e7c329","data-domains":"english.stonefish.work","data-exclude-search":"true","data-exclude-hash":"true","data-do-not-track":"true","data-fetch-credentials":"omit","data-performance":"false","data-errors":"false"});</script>
+
 <style>@font-face{font-family:Headline;src:url(data:font/woff2;base64,d09GMgABAAAAAAUQAAsAAAAACFQAAATFAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHCoGYABsCokghyYBNgIkAxYLFAAEIAWCOAcgG4MGAC4DbGMq9DVwy2xKluW0DLlgwDB4v+ddfxdmfv1Ye/t3T0ySSjq03jDdvBMaQxZNHiokLVE8iVbL/J/2c1MTROT+3s1QqZA8m0YanizSYKGibUR+7M/KQi/57Q7pYiBweQJwFW/DA8/l/jUmcERpemeNqZukl7WxdCwLcVNeja92H9cNTqOMA48piHmR18ttfZ7Lvd5Zc+H2iZbIFa29LOqlCSWwaU6g3nHAPf9rmDty9iUvwc6MvvqfAwGsMlwoJVtnBqKNQtITET8aAFrrVnN8gw5gYI4tKYwQBuZPQR2k6QfAAC83XPayR+ZRcN0XHjoN4jv5EAkkoNIQCoKl/KgIRJqh/+AlQqWiYC+mDzUrFqWUeGH7e/KvNfxHcN3OL0z+Xf9tP27RGm+6ECKLKIsVXiTkkaiCEH0QMGIvZmBkQUyEMScSPR/EfefZLGIPng8liPp8k5IE73kWDDLvRwN6qXsfOBNMyIWEw2weA2OioxBBAAQoIyliiyKXwFFFJIyNwQMCxg06Mt95mcUggIEFoIhVdMRgYhTEuMoOywaaiq+nSkx2JKUl49KsSjBjA4JR6rSSFSFVrgnXIAKM/cwtAvhgAjjWQTyJAeAFp8iAjcrZywStqlx0MyiKQB4KgKEYhwQrKaAbinTcPQ8jQnviSlOuDrNqlThogFtjtB/GvixMsKD0IaUIrApTyK6IgByDTJ7rpIxh+4ygFZkzQFVWjsAMDMEYYFENgI7Ah5FrILo0wptWDPcDwFiPEcYG9B13VMfWyEibLxneyP9c13hTf2sdL5p9MDA7XnSaHuyAtKaVynCWGlsu0ZqMWHN3vAZ5k2K3TJSh4at9dHQRHK77N0zejK757Srl+uX2z/mu+ern+uYi0cyadLWNcDqW0cKBQmzLhvzqdr+4/EEtWMgyxT3MpU4NsrtmXNBl+bDqCT3YwWHrKBbKOWoZPYrKjydB++bH+KPQ8q/jj6GQ4rwuktcic+u0EmC7fVuRJiPSil4vD9/gYWEFr543svhrbuw9G23zOW9dW3Xhj7lgwgUPunzuL19u9oduf78H0m5BledXWlXJiGpj5YkzGmRE43IrNzVhbupyKAxe9fIhQ7it91UeW4AJBaTf5z4Ei4Pa2TxKiexb4beYfeJ0r51h3Ay9QPem0SSne0Lvba4nGHoeOy853WFGAYIDaDVqgNsDfLt4b3rzXshn3Uem6UX2U5gDSrOfIuVPb3PZv7Nv0t77MXJ9fioLmutTeSOphoeerhFSk138f1aJl2A2ZGDURo3Q+NBhLqGF5BX4/yy/5RceDBZ2z68dXPwlz8HNwCyB2egqRk09j62+EcyUyGvyW2DuMpR53SVPq5811Kkp3/FlF0sLotf8QZ6/AHj4GscA8FlfPDqlzxtVAVionZAt4v/awGsLQPu/gFMFf1iKFAXeH2xsREI4Fr3YPUgXNxlxDsqElWcK0nkkaYynOC3wWNtOp1SeQdi7yri2v7xJCkyaJUmWI1WMKNHSeTDvyODFgBGOPhFVnhUDUsVxIIqHiZaYDOLFEyXHl0OVT+vvkS7cT8JSjBCOxRDD3hHDE4OJkiFeiFT7buJpH3ErNASEhORESJWGXJJE4msmqk6SPtYA) format("woff2");font-display:swap}
-@font-face{font-family:Summer;src:url(display.woff2?v=game) format("woff2");font-display:swap}
+@font-face{font-family:Summer;src:url(/display.woff2?v=game) format("woff2");font-display:swap}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(#75bbeb50 .95px,transparent 1px) center/15px 15px,#dcf4ff;color:#103e76;font:16px/1.5 "Microsoft YaHei","PingFang SC",sans-serif}
 .library{position:absolute;height:0;width:0;overflow:hidden}
@@ -165,11 +194,152 @@ dialog h2{font-size:clamp(16px,5.25vw,21px)}
  .cards{grid-template-rows:clamp(103px,16vh,122px) repeat(2,clamp(140px,23vh,159px))}
  main{padding-bottom:6px}
 }
+
+.landing{position:relative;isolation:isolate;overflow-x:clip;background:radial-gradient(#459ce02e 1px,transparent 1.4px) center/17px 17px,linear-gradient(#b9e8ff,#e6f8ff 66%,#fffcd9);--ink:#155997;--blue:#4191c9;--shade:#b6e5ff;--flag:#ff7b55;--window:#65b5df;--far:#ace5e4;--near:#7edac8;--sea:#84e5f7;--water:#58cff1;--tide:#41bcea}
+.landing:before{content:"";position:absolute;inset:0;z-index:-2;opacity:0;transition:opacity 1.4s ease-in-out;pointer-events:none;background:radial-gradient(#ffffff80 1px,transparent 1.2px) center/37px 37px,linear-gradient(#8391da,#c8c5f9 36%,#ffcfb8 70%,#ffe6a4)}.landing.dusk:before{opacity:1}.landing.dusk{--blue:#6866ac;--shade:#ffbda3;--window:#ffd74e;--far:#c49ecc;--near:#8b9fd1;--sea:#bca5ee;--water:#8b91da;--tide:#737ecb}
+.dusk .logo{color:#102e6a}.dusk .clouds{opacity:.55}
+.coast{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;--h:min(26vw,30svh)}
+.coast svg{position:absolute;bottom:0}.clouds{width:100%;height:78%;top:0}.ocean{width:100%;height:var(--h);left:0}
+.school,.light{height:var(--h)}.school{left:0}.light{right:0}.sail{height:calc(var(--h)*.34);left:64%;bottom:calc(var(--h)*.24)!important;transform-origin:50% 95%}
+.landing .desk{width:min(91%,1360px)}
+.landing main{padding:clamp(36px,5vh,80px) 0 min(18vw,22svh)}
+.landing .hero{margin-bottom:clamp(44px,7svh,98px);left:0}
+.landing h1{font-size:min(6vw,10.1svh,103px);text-shadow:.026em .043em white}
+.landing .hero button{position:absolute;height:108%;width:36%;top:6%;right:102%;z-index:1}
+.landing .hero .weather{height:107%;width:15%;top:-46%;left:102%}
+.landing .hero button svg{position:absolute;inset:0;width:100%;max-width:none;height:100%;transition:transform .25s}
+.landing .hero .plane{display:block}
+.landing .weather:hover svg{transform:scale(1.08) rotate(-5deg)}
+.grades{display:grid;grid-template-columns:1fr 1fr;gap:5%;width:min(100%,124svh,1100px);margin:auto}
+.book{--edge:#41ba92;--ink:#08604e;--tint:#c6f6dd;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;gap:3%;border:7px solid var(--edge);border-radius:21px;box-shadow:0 7px var(--ink),0 16px #1f659318,inset 0 -6px #0c75a010;background:repeating-linear-gradient(transparent 0 29px,#a4d9ed66 29px 30px),#fffef4;color:var(--ink);padding:10% 3%;transform:rotate(-1.75deg);transition:transform .24s}
+.book:before{content:"";position:absolute;top:-20px;left:36%;width:28%;height:29px;transform:rotate(-4deg);background:repeating-linear-gradient(115deg,#ffffff66 0 6px,transparent 6px 12px),var(--tint);border:1px solid #154a801a}
+.book+ .book{--edge:#63bdff;--ink:#104f95;--tint:#bde5ff;transform:rotate(1.75deg)}
+.book+.book:before{transform:rotate(5deg)}
+.grades .book:is(:hover,:focus-visible){transform:translateY(-6px) scale(1.02)}
+.book svg{width:48%;aspect-ratio:230/180;transition:transform .3s}
+.book div{text-align:center}
+.book h2{font:bold clamp(28px,min(4.1vw,5.7vh),55px)/1.3 "Microsoft YaHei",sans-serif;letter-spacing:.05em;color:inherit}
+.book span{display:inline-flex;align-items:center;justify-content:center;margin-top:1em;padding:.36em 1.2em;border-radius:40px;background:#ffe358;border:2px solid;box-shadow:0 3px;font-weight:bold;font-size:clamp(15px,min(1.65vw,2.4vh),21px)}
+.book b{font:700 1.4em/1 Arial;margin-left:.3em;transition:transform .25s}
+.book:is(:hover,:focus-visible) b{transform:translateX(5px)}
+.book:active span{box-shadow:none;transform:translateY(3px)}
+@media(min-width:761px) and (max-aspect-ratio:11/10){
+ .coast{--h:min(28vw,26svh)}.landing main{padding-bottom:20vw}.landing h1{font-size:6.8vw}.book{padding:15% 2%}.landing .hero{margin-bottom:9vw}
+}
+@media(max-width:760px){
+ .coast{--h:min(29svh,44vw)}.coast .school{left:-6%;height:calc(.82 * var(--h));bottom:calc(.07 * var(--h))}.coast .light{right:-6%;height:calc(.83 * var(--h));bottom:calc(.07 * var(--h))}.sail{left:53%;height:calc(var(--h)*.26)}
+ .landing .hero{margin-bottom:clamp(34px,5vh,52px)}.landing h1{font-size:min(8.4vw,48px)}
+ .landing .hero .weather{top:-78%;left:90%;width:18%}.landing .hero .launch{right:89%;top:-87%;width:31%}
+ .landing main{padding:clamp(60px,9svh,90px) 0 min(24svh,37vw)}
+ .grades{grid-template-columns:1fr;width:min(97%,400px);gap:32px}.book{padding:4% 2%;gap:6%;border-width:5px}.book svg{width:42%}.book span{font-size:14px;margin-top:9px;padding:.3em .9em}.book:before{height:22px;top:-14px}
+ .landing .top{padding-top:13px}
+}
+@media(max-height:550px) and (min-width:600px){.grades{grid-template-columns:1fr 1fr;width:min(95%,800px)}.book{padding:4% 1%}.book svg{width:40%}.landing main{padding-block:25px 110px}.landing h1{font-size:40px}.landing .hero{margin-bottom:30px}.landing .hero .launch{top:4%;right:102%}.landing .hero .weather{left:101%;top:-34%}}
+@media(prefers-reduced-motion:no-preference){
+ .sail{animation:sail 5s ease-in-out infinite alternate}
+ @keyframes sail{from{transform:translateX(-10%) rotate(-4deg)}to{transform:translate(14%,4px) rotate(5deg)}}
+ .book:first-child:is(:hover,:focus-visible) svg{animation:hop .48s ease-out}
+ @keyframes hop{30%{transform:translateY(-12%) rotate(-8deg)}72%{transform:translateY(1%) rotate(4deg)}}
+ .book+.book:is(:hover,:focus-visible) svg{transform:translate(4%,-7%) rotate(-6deg)}
+}
+@media(prefers-reduced-motion:reduce){.grades *,.landing .hero button svg{transition:none}}
+
+.coast .wisps{display:none}
+@media(max-aspect-ratio:4/5) and (max-width:760px){
+ .coast .clouds{display:none}.coast .wisps{display:block;top:8svh;width:100%;height:10svh}
+ .landing main{padding-bottom:42vw}
+ .landing h1{font-size:9.5vw}
+ .landing .hero .launch{right:77%}
+}
+@media(max-height:740px) and (max-width:760px){.coast .wisps{display:none}.landing main{padding-block:58px 30vw}}
+
+/* Keep the sketch and its facial features in place while the light changes. */
+.coast :is(path,rect,circle,g,use),.coast .clouds,.landing .logo{transition:fill 1.35s ease,stroke 1.35s ease,opacity 1.3s ease,color 1.1s ease}
+.coast #win,.coast #win rect{transition:fill 1.25s ease-in-out .18s}
+.sky-face{overflow:visible}
+.orb,.rays{transform-origin:33px 31px}
+.orb,.cutout,.features,.rays,.moon,.disc,.cheeks{transition:transform 1.18s cubic-bezier(.45,0,.2,1),opacity .85s ease-in-out,fill 1s,stroke .9s}
+.disc{fill:#ffda2b}
+.moon{transform-origin:48px 20px;opacity:0;transform:translate(-8px,9px) scale(.35) rotate(-35deg)}
+.dusk .moon{transform:none;opacity:1;transition-delay:.3s}
+.dusk .rays{opacity:0;transform:scale(.63) rotate(55deg)}
+.dusk .orb{transform:scale(1.14) rotate(-9deg)}
+.dusk .disc{fill:#ffea76}
+.dusk .cutout{transform:translate(-23px,14px)}
+.features{transform-origin:33px 33px}
+.dusk .features{transform:translate(-4px,4px) scale(.81)}
+.dusk .cheeks{stroke:#ff9b68}
+.trace{transition:opacity .42s}
+.wing{transform-origin:189px 42px;transition:transform .38s cubic-bezier(.2,.75,.3,1)}
+.launch:not(.flying):is(:hover,:focus-visible) .wing{transform:translate(4px,-4px) rotate(-5deg)}
+.launch.flying .trace{opacity:0}
+.flight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:hidden}
+@media(prefers-reduced-motion:reduce){.landing:before,.landing *{transition:none!important;animation:none!important}.launch .wing{transform:none!important}}
+
 </style>
-<link rel="icon" href="fish.svg" type="image/svg+xml">
-<script defer src="https://cloud.umami.is/script.js" data-website-id="5051e328-f1e5-4256-92c8-b26d43e7c329" data-domains="english.stonefish.work" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true" data-fetch-credentials="omit" data-performance="false" data-errors="false"></script>
 </head>
-<body>
+<body class="landing day"><div class="coast" aria-hidden="true">
+<svg class="library"><defs>
+ <g id="cloud"><path fill="var(--shade)" d="M0 84Q6 61 39 62C32 16 88 8 106 37C127 -21 217 0 215 53Q246 39 259 74Q281 73 288 84Z"/><path fill="#fff" d="M0 74Q6 51 39 52C32 6 88 -2 106 27C127 -31 217 -10 215 43Q246 29 259 64Q281 63 288 74Z"/><path d="M38 97h75m17 0h18" fill="none" stroke="white" stroke-linecap="round" stroke-width="6"/></g>
+ <path id="bird" d="M0 6Q11 4 17 14Q18 4 29 0" stroke="var(--blue)" stroke-width="3" stroke-linecap="round" fill="none"/>
+ <path id="glint" d="M0 14Q10 13 11 0Q13 13 22 14Q12 16 11 28Q10 16 0 14Z" fill="#fff085" stroke="var(--ink)" stroke-width="2"/>
+ <g id="tree" stroke="#208c85" stroke-width="2.8" stroke-linejoin="round"><path d="M0 0v-37" stroke="#225979" stroke-width="5"/><path fill="currentColor" d="M-5-16C-23-17-24-39-15-46Q-13-65 0-68Q15-68 16-46C29-24 14-13-5-16Z"/><path fill="none" d="M-10-47q0-9 7-13" stroke="#ffffc9" stroke-linecap="round"/></g>
+ <g id="win" fill="var(--window)"><rect width="11" height="21" rx="2"/><rect x="20" width="11" height="21" rx="2"/><rect x="40" width="11" height="21" rx="2"/></g>
+ <g id="annex" stroke="#306897" stroke-width="3" stroke-linejoin="round"><path d="M0 0H90V72H0" fill="#fff9df"/><path d="M-5 1L7-21H79L93 1Z" fill="#ff9762"/><path d="M2 6H84" stroke="#ffd09b" stroke-width="6"/><g stroke="none"><use href="#win" x="17" y="12"/><use href="#win" x="17" y="41"/></g></g>
+</defs></svg>
+<svg class="clouds" viewBox="0 0 1440 580" preserveAspectRatio="xMidYMid slice"><use href="#cloud" transform="translate(-96 138) scale(1.1)"/><use href="#cloud" transform="translate(1500 240) scale(-1.08 1.08)"/><use href="#cloud" transform="translate(929 66) scale(.43)"/><use href="#bird" x="1177" y="132"/><use href="#bird" transform="translate(1212 116) scale(.65)"/><use href="#bird" transform="translate(208 290) scale(.76)"/><use href="#glint" x="171" y="372"/><use href="#glint" x="1260" y="404"/><use href="#glint" x="376" y="97"/></svg>
+<svg class="wisps" viewBox="0 0 420 98"><use href="#cloud" transform="translate(-47 9) scale(.55)"/><use href="#bird" transform="translate(144 46) scale(.62)"/><use href="#bird" transform="translate(169 30) scale(.48)"/><use href="#cloud" transform="translate(330 49) scale(.44)"/></svg>
+<svg class="ocean" viewBox="0 0 1440 300" preserveAspectRatio="none">
+ <path d="M0 138Q150 44 300 136Q420 65 555 166Q645 124 765 171Q956 53 1130 141Q1335 28 1440 130V220H0Z" fill="var(--far)"/>
+ <path d="M0 146Q150 28 384 161Q460 128 530 171L990 186Q1140 83 1330 137Q1370 86 1440 65V240H0Z" fill="var(--near)"/>
+ <path d="M0 169H1440V300H0Z" fill="var(--sea)" stroke="#fff" stroke-width="5"/>
+ <path d="M0 231Q174 197 362 225T715 218T1080 230T1440 207V300H0Z" fill="var(--water)"/>
+ <path d="M0 278Q163 244 350 271T720 270T1078 271T1440 245V300H0Z" fill="var(--tide)"/>
+ <g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">
+ <path d="M64 252h73m20 0h12m99-30h75m161-29h32m8 0h4m150 37h100m10 0h28m140-30h40m262 23h65M474 260h43m505 6h120m9 0h14m-550 20h82" opacity=".75"/>
+ <path d="M370 240q9 9 18 0q9 9 18 0m460 15q9 9 18 0q9 9 18 0M576 216q9 9 18 0q9 9 18 0m610 60q9 9 18 0q9 9 18 0"/>
+ </g>
+</svg>
+<svg class="school" viewBox="0 0 470 300" stroke-linecap="round" stroke-linejoin="round">
+ <use href="#cloud" transform="translate(-64 54) scale(1.13)"/>
+ <use href="#bird" x="196" y="56"/><use href="#bird" x="241" y="39"/>
+ <use href="#annex" x="5" y="106"/><use href="#annex" x="143" y="106"/>
+ <g stroke="#225889" stroke-width="3.2">
+ <path fill="var(--flag)" d="M112 30V3l31 9-31 8"/>
+ <path fill="#fff8d9" d="M80 73H145V183H80Z"/>
+ <path fill="#ffdba4" stroke="none" d="M130 74H143V180H130Z"/>
+ <path fill="#ff8057" d="M69 74L112 29L156 74Z"/><path d="M88 64L108 43" stroke="#fff3bb"/>
+ <circle cx="112" cy="102" r="21" fill="white"/><path d="M112 88V102L121 107" fill="none"/>
+ <path d="M77 130H147M99 179V157a13 13 0 0 1 26 0V179" fill="var(--window)"/>
+ </g>
+ <use href="#tree" transform="translate(245 182) scale(1.35)" color="#58d59b"/><use href="#tree" x="278" y="183" color="#a7ea89"/><use href="#tree" transform="translate(24 184) scale(1.6)" color="#7adca1"/>
+ <path fill="#41b691" stroke="#238980" stroke-width="3" d="M-6 147q30-27 51 9q20-26 49 10q17-12 42 0q23-39 57-1q15-20 41-1q36-12 61 14q46-20 64 21H-6Z"/>
+ <path fill="#ffdc90" stroke="#2588ac" stroke-width="3" d="M-5 188Q318 172 398 199Q287 210-5 214Z"/>
+ <path d="M20 222H215m22 0h36" stroke="white" stroke-width="5"/>
+</svg>
+<svg class="light" viewBox="0 0 400 300" stroke-linejoin="round" stroke-linecap="round">
+ <use href="#cloud" transform="translate(120 79) scale(1.12)"/>
+ <use href="#bird" x="131" y="91"/><use href="#bird" transform="translate(114 76) scale(.6)"/>
+ <g stroke="#215681" stroke-width="3.5" transform="rotate(5 301 154)">
+ <path fill="#fffef1" d="M282 72H318L331 178H268Z"/>
+ <path fill="#ff735c" stroke="none" d="M282 87H318L321 110H279ZM276 133H324L327 156H273Z"/>
+ <path fill="#ffe871" d="M282 67V43H318V67"/><path d="M299 45v20M300 31V18"/>
+ <path fill="#ff845e" d="M275 44L300 26L325 44Z"/><rect x="274" y="66" width="52" height="8" rx="3" fill="#4279ac"/>
+ <path stroke-width="6" d="M300 94v8m0 38v9"/>
+ </g>
+ <use href="#tree" x="349" y="177" color="#62dc97"/><use href="#tree" transform="translate(381 176) scale(1.34)" color="#ade790"/>
+ <path d="M199 182q12-29 32-19q11-25 42-3q18-18 46 5q22-21 44-7q13-19 39-21V188" stroke="#289589" stroke-width="3" fill="#55c897"/>
+ <path d="M411 179Q194 170 166 193Q203 206 411 202Z" stroke="#2884ad" stroke-width="3" fill="#ffda87"/>
+ <path d="M229 209h116" stroke="white" stroke-width="4"/>
+</svg>
+<svg class="sail" viewBox="0 0 136 115" stroke="#1b568e" stroke-linejoin="round" stroke-width="3">
+ <path d="M67 91V6" stroke-linecap="round"/><path fill="#ff714e" d="M67 8L95 14L67 21Z"/><path fill="#fffef2" d="M58 24L16 79H58Z"/>
+ <path d="M31 62H56V71H24Z" fill="#ffb438" stroke="none"/>
+ <path fill="#fffef4" d="M75 28Q111 51 115 79H75Z"/><path fill="#ff885e" d="M7 87H127L111 102H26Z"/>
+ <path d="M9 105q10-6 20 0t20 0t20 0t20 0t20 0t20 0" stroke-width="6" stroke="white" fill="none"/>
+</svg>
+</div>
+
 <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
 <pattern id="grain" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#1c67bc" opacity=".46"/></pattern>
@@ -315,118 +485,166 @@ dialog h2{font-size:clamp(16px,5.25vw,21px)}
  <path fill="#ffaf32" d="M11 31H49L44 65H16Z"/><circle cx="39" cy="44" r="11" fill="#fff797"/><path fill="none" stroke="#ffad29" d="M39 37V51M33 40L45 48M33 48L45 40"/>
  <path stroke="white" d="M18 36L20 51"/><rect x="6" y="18" width="47" height="8" rx="3" fill="#ffe356"/><path fill="#54ce8e" d="M24 17Q6 21 6 5Q20 3 24 17Z"/></g>
 </symbol></defs></svg>
+<svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="sprout-pack" viewBox="0 0 230 180">
+ <ellipse cx="114" cy="99" rx="90" ry="55" fill="#cef5db" transform="rotate(-13 114 99)"/>
+ <ellipse cx="113" cy="160" rx="68" ry="7" fill="#076e5633"/>
+ <g transform="rotate(-8 113 96)" stroke="#07594e" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+  <path fill="#ffd64b" d="M89 49Q86 25 107 25H121Q140 25 139 49H129Q129 35 118 35H109Q99 35 100 49Z"/>
+  <path fill="#27b887" d="M86 45Q57 47 56 88L52 136Q51 152 71 153H150Q174 153 173 136L168 85Q166 41 132 43Z"/>
+  <path fill="#ffd547" d="M58 104Q40 101 40 117L41 136Q42 146 56 145ZM172 101Q188 100 188 114V134Q188 144 172 144Z"/>
+  <path fill="#78eab3" d="M103 43C76 43 68 66 67 91L64 140Q64 156 81 156H155Q175 156 173 136L169 86Q166 43 133 43Z"/>
+  <path d="M74 93Q73 51 106 51H132Q158 51 162 83" fill="none" stroke="#fffde7" stroke-width="4"/>
+  <path d="M78 119Q78 104 91 104H145Q158 104 158 119V139Q158 147 148 147H89Q78 147 78 137Z" fill="#fff8da"/>
+  <path d="M79 118H157" fill="none"/><rect x="133" y="116" width="8" height="14" rx="3" fill="#ff9256"/>
+  <path d="M101 76v5m32-5v5m-23 2q7 10 14 0" fill="none" stroke-width="5"/>
+  <path d="M89 86h6m44 0h6" stroke="#ff9478" stroke-width="5"/>
+  <path d="M66 65Q60 44 69 34" fill="none"/>
+  <path d="M64 49Q39 50 37 29Q58 27 64 49ZM65 43Q64 19 88 15Q90 37 65 43Z" fill="#9ee453"/>
+ </g>
+ <g fill="#ffdc40" stroke="#07594e" stroke-width="2.6" stroke-linejoin="round"><path d="M181 30q2 14 13 16-11 1-13 15-2-14-13-15 11-2 13-16Z"/><path d="M28 76l3 8 7 3-7 3-3 8-3-8-7-3 7-3Z"/></g>
+ <path d="M193 80l12-7m-10 17 13 1M36 130l-12 5" stroke="#ff9137" stroke-width="4" stroke-linecap="round"/>
+</symbol>
+<symbol id="star-rocket" viewBox="0 0 230 180">
+ <ellipse cx="115" cy="94" rx="95" ry="56" fill="#cfeeff" transform="rotate(-22 115 94)"/>
+ <g stroke="#104984" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.6">
+  <g transform="translate(118 87) rotate(43)">
+   <path fill="#ff9145" d="M-19 49Q-28 68-15 83L-10 75Q-9 89 0 98Q12 87 12 73L17 81Q28 66 18 49Z"/>
+   <path fill="#ffe453" stroke="none" d="M-11 57Q-14 69 0 85Q15 68 10 57Z"/>
+   <path fill="#4daff9" d="M-27 1Q-65 18-57 65Q-45 47-19 44ZM27 1Q65 18 57 65Q45 47 19 44Z"/>
+   <path fill="#ffd748" d="M-24 40L-20 57Q0 61 20 57L24 40Z"/>
+   <path fill="#fffdf0" d="M0-89Q-58-42-28 42Q0 51 28 42Q58-42 0-89Z"/>
+   <path fill="#b5e4ff" stroke="none" d="M19-61Q49-10 27 40Q1 47-23 41Q32 35 19-61Z"/>
+   <path fill="#54bcff" d="M0-89Q-20-73-29-46Q0-37 29-46Q20-73 0-89Z"/>
+   <path d="M-15-57l9-16" stroke="white" stroke-width="4"/>
+   <circle cy="-8" r="25" fill="#ffda4a"/><circle cy="-8" r="18" fill="#47b4fb"/>
+   <path d="M-11-11Q-9-18-3-19" fill="none" stroke="#fff" stroke-width="4"/>
+  </g>
+  <path fill="#ffe451" d="M55 22l7 13 15 2-11 11 3 15-14-7-13 7 2-15-11-11 15-2ZM183 108l5 11 13 2-9 9 2 12-11-6-11 6 2-12-9-9 13-2Z"/>
+  <path d="M23 112l19-17m-3 32 15-13m20 50 12-12" stroke="#359fe9"/>
+  <path d="M89 17v13m-7-6h14m99 53v14m-7-7h14" stroke="#ff933e"/>
+ </g>
+</symbol>
+</svg>
+
 
 <div class="desk">
 <header class="top">
-  <a class="logo" href="index.html" aria-label="复习清单首页"><svg aria-hidden="true"><use href="#fish"/></svg>英语期末复习</a>
+  <a class="logo" href="/" aria-label="复习清单首页"><svg aria-hidden="true"><use href="#fish"/></svg>英语期末复习</a>
   <a class="portfolio" data-umami-event="portfolio" href="https://stonefish.work/" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 48 38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 31V6Q4 4 7 4H20L25 9H42V32H5Z" fill="#ffb442"/><path d="M10 30L8 10L34 4L40 27" fill="white"/><path d="M13 14L29 10M14 18L22 16"/><path d="M4 32L8 16H45L41 34H6Z" fill="#ffdc4f"/><path fill="#fffef5" d="M26 18L28 22L33 23L29 26L30 31L26 28L21 31L22 26L19 23L24 22Z"/></svg>我的作品集</a>
 </header>
 <main>
   <div class="hero">
-    <svg class="plane" aria-hidden="true"><use href="#plane"/></svg>
-    <h1>期末英语复习清单</h1>
-    <svg class="sun" aria-hidden="true"><use href="#sun"/></svg>
+    <button class="launch" title="放飞纸飞机" aria-label="放飞纸飞机">
+<svg class="plane" aria-hidden="true" viewBox="0 0 245 100">
+ <path class="trace" d="M5 71C53 121 111 40 75 42C40 43 76 115 157 53" fill="none" stroke="#328fda" stroke-width="2.5" stroke-dasharray="6 7" stroke-linecap="round"/>
+ <g class="wing" stroke="#135393" stroke-width="2.7" stroke-linejoin="round"><path fill="#fff" d="M139 28L239 5L192 79L176 51Z"/><path fill="#84d2ff" d="M163 43L239 5L176 51L169 73Z"/><path fill="#296ec0" d="M169 73L176 51L183 62Z"/></g>
+</svg></button>
+<h1>期末英语复习清单</h1>
+<button class="weather" title="看看晚霞" aria-label="看看晚霞">
+<svg class="sky-face" aria-hidden="true" viewBox="0 0 66 62" stroke-linecap="round">
+ <defs><mask id="lunar" maskUnits="userSpaceOnUse" x="0" y="0" width="66" height="62">
+ <rect width="66" height="62" fill="white"/><circle class="cutout" cx="71" cy="2" r="19" fill="black"/>
+ </mask></defs>
+ <path class="rays" stroke="#ffb020" fill="none" stroke-width="4" d="M34 2v6M50 7l-4 5M60 18l-6 3M63 34l-6-1M55 49l-5-4M42 58l-2-6M25 59l2-6M11 51l5-5M3 36l6-1M4 21l6 2M17 7l4 5"/>
+ <g class="orb"><circle class="disc" cx="33" cy="31" r="19" mask="url(#lunar)"/>
+ <g class="features">
+  <path fill="none" stroke="#17498a" stroke-width="2.3" d="M26 29v2M40 29v2M29 36q4 4 8-1"/>
+  <path class="cheeks" stroke="#fb7d47" stroke-width="3" d="M20 34h3M43 34h3"/>
+ </g></g>
+ <g class="moon" fill="#fff489"><path d="M47 7Q48 16 55 17Q48 18 47 27Q46 18 39 17Q46 16 47 7Z"/><path d="M59 21Q60 27 64 28Q60 29 59 35Q58 29 54 28Q58 27 59 21Z"/><circle cx="32" cy="7" r="2.3"/></g>
+</svg></button>
+
     <svg class="wave" aria-hidden="true"><use href="#wave"/></svg>
   </div>
-  <section class="cards" aria-label="复习题型"><article class="listening">
-   <a href="listening.html" data-umami-event="open-listening">
-     <span class="score"><strong>35</strong> 分</span>
-     <svg class="illustration" aria-hidden="true"><use href="#playbook"/></svg>
-     <h2>听力自习室</h2><span class="meta">48 篇　150 题</span>
-     <svg class="arrow" viewBox="0 0 48 22" aria-hidden="true"><path d="M3 12Q19 10 44 11M34 3L45 11L34 19" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   </a>
-   <label title="标记已复习"><input type="checkbox" id="done-listening" aria-label="听力自习室已复习"><span><svg aria-hidden="true"><use href="#tick"/></svg></span>01</label><i class="chapter" aria-hidden="true">Listening</i>
- </article>
-<article class="terms">
-   <a href="terms.html" data-umami-event="open-terms">
-     <span class="score"><strong>15</strong> 分</span>
-     <svg class="illustration" aria-hidden="true"><use href="#terms"/></svg>
-     <h2>专业术语</h2><span class="meta">8 组　80 题</span>
-     <svg class="arrow" viewBox="0 0 48 22" aria-hidden="true"><path d="M3 12Q19 10 44 11M34 3L45 11L34 19" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   </a>
-   <label title="标记已复习"><input type="checkbox" id="done-terms" aria-label="专业术语已复习"><span><svg aria-hidden="true"><use href="#tick"/></svg></span>02</label><i class="chapter" aria-hidden="true">Terms</i>
- </article>
-<article class="reading">
-   <a href="reading.html" data-umami-event="open-reading">
-     <span class="score"><strong>20</strong> 分</span>
-     <svg class="illustration" aria-hidden="true"><use href="#reading"/></svg>
-     <h2>阅读理解</h2><span class="meta">18 篇　90 题</span>
-     <svg class="arrow" viewBox="0 0 48 22" aria-hidden="true"><path d="M3 12Q19 10 44 11M34 3L45 11L34 19" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   </a>
-   <label title="标记已复习"><input type="checkbox" id="done-reading" aria-label="阅读理解已复习"><span><svg aria-hidden="true"><use href="#tick"/></svg></span>03</label><i class="chapter" aria-hidden="true">Reading</i>
- </article>
-<article class="translation">
-   <a href="translation.html" data-umami-event="open-translation">
-     <span class="score"><strong>15</strong> 分</span>
-     <svg class="illustration" aria-hidden="true"><use href="#translation"/></svg>
-     <h2>翻译专项</h2><span class="meta">8 篇　87 段</span>
-     <svg class="arrow" viewBox="0 0 48 22" aria-hidden="true"><path d="M3 12Q19 10 44 11M34 3L45 11L34 19" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   </a>
-   <label title="标记已复习"><input type="checkbox" id="done-translation" aria-label="翻译专项已复习"><span><svg aria-hidden="true"><use href="#tick"/></svg></span>04</label><i class="chapter" aria-hidden="true">Translation</i>
- </article>
-<article class="writing">
-   <a href="writing.html" data-umami-event="open-writing">
-     <span class="score"><strong>15</strong> 分</span>
-     <svg class="illustration" aria-hidden="true"><use href="#sheet"/></svg>
-     <h2>作文专项</h2><span class="meta">10 题＋1 补充</span>
-     <svg class="arrow" viewBox="0 0 48 22" aria-hidden="true"><path d="M3 12Q19 10 44 11M34 3L45 11L34 19" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-   </a>
-   <label title="标记已复习"><input type="checkbox" id="done-writing" aria-label="作文专项已复习"><span><svg aria-hidden="true"><use href="#tick"/></svg></span>05</label><i class="chapter" aria-hidden="true">Writing</i>
- </article></section>
-</main>
-<footer>
-  <div class="game-invite">
-    <a class="game" href="https://game.stonefish.work/" target="_blank" rel="noopener" data-umami-event="play-gduf" aria-label="放松一会（新标签页打开）" aria-describedby="game-note">
-      <svg aria-hidden="true" viewBox="0 0 52 40" fill="none" stroke="#124d86" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M25 10Q25 3 32 4L36 3"/>
-        <path fill="#fffdf4" d="M15 9H37Q44 9 46 18L49 30Q50 36 45 37Q41 38 37 33L33 28H19L14 34Q10 39 6 36Q2 34 4 27L7 17Q9 9 15 9Z"/>
-        <path d="M11 19H21M16 14V24" stroke-width="3.6"/>
-        <circle cx="33" cy="21" r="3" fill="#ffce34" stroke-width="1.6"/><circle cx="40" cy="16" r="3" fill="#ff805c" stroke-width="1.6"/>
-      </svg>
-      <span>放松一会</span>
-    </a>
-    <span id="game-note" role="tooltip">在文游里体验另一种人生</span>
-  </div>
-  <div class="progress"><svg aria-hidden="true"><use href="#tick"/></svg><span class="progress-label">已复习</span><output aria-label="已复习题型" aria-live="polite">0 / 5</output><span class="meter" aria-hidden="true"><i></i></span></div>
-  <button id="tip" data-umami-event="tip-open" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#fish"/></svg>小鱼的打赏箱</button>
-</footer>
-</div>
-<dialog aria-labelledby="thankyou">
-  <form method="dialog"><button aria-label="关闭" autofocus>×</button></form>
-  <svg aria-hidden="true"><use href="#fish"/></svg>
-  <h2 id="thankyou">谢谢你的心意，祝你期末顺利！</h2>
-  <img width="621" height="626" alt="微信收款码" src="wechat-20261229.png">
-  <p>微信扫码打赏，金额随心</p>
-</dialog>
-<script>
-const invite=document.querySelector('.game-invite');
-for(const type of ['pointerenter','focusin'])invite.addEventListener(type,()=>invite.classList.remove('dismissed'));
-document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&invite.matches(':hover,:focus-within'))invite.classList.add('dismissed');
+  <section class="grades" aria-label="选择学期">
+
+<a href="/year1/fall/" class="book">
+<svg aria-hidden="true"><use href="#sprout-pack"/></svg>
+<div><h2>大一上</h2><span>进入复习 <b>→</b></span></div>
+</a>
+<a href="/year2/fall/" class="book">
+<svg aria-hidden="true"><use href="#star-rocket"/></svg>
+<div><h2>大二上</h2><span>进入复习 <b>→</b></span></div>
+</a>
+</section></main></div><script>const weather=document.querySelector('.weather'), launch=document.querySelector('.launch');
+weather.addEventListener('click',()=>{
+ const dusk=document.body.classList.toggle('dusk');
+ document.body.classList.toggle('day',!dusk);
+ weather.title=dusk?'切回晴天':'看看晚霞';
+ weather.setAttribute('aria-label',weather.title);
+ document.querySelector('meta[name=theme-color]').content=dusk?'#8391da':'#b9e8ff';
 });
-const dialog=document.querySelector('dialog');
-document.querySelector('#tip').onclick=()=>dialog.showModal();
-dialog.onclick=e=>{
-  if(e.target!==dialog)return;
-  const r=dialog.getBoundingClientRect();
-  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
-};
-const boxes=[...document.querySelectorAll('input')];
-function count(){
- const n=boxes.filter(b=>b.checked).length;
- document.querySelector('output').textContent=n+' / '+boxes.length;
- document.querySelector('.meter i').style.width=(100*n/boxes.length)+'%';
+const ns='http://www.w3.org/2000/svg';
+function svgNode(tag,attrs){
+ const node=document.createElementNS(ns,tag);
+ for(const [name,value] of Object.entries(attrs)) node.setAttribute(name,value);
+ return node;
 }
-function restore(){
- for(const b of boxes)try{b.checked=localStorage.getItem('checklist:'+b.id)==='1'}catch{}
- count();
-}
-for(const b of boxes)b.onchange=()=>{
- try{localStorage.setItem('checklist:'+b.id,b.checked?'1':'0')}catch{}
- count();
-};
-restore();
-addEventListener('pageshow',restore);
-addEventListener('storage',restore);
-</script>
-</body></html>
+launch.addEventListener('click',()=>{
+ if(launch.classList.contains('flying'))return;
+ const wing=launch.querySelector('.wing');
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
+   wing.animate?.([{opacity:.42},{opacity:1}],{duration:270});
+   return;
+ }
+ const layer=svgNode('svg',{class:'flight','aria-hidden':true});
+ document.body.append(layer);
+ const {width:w,height:h,left,top}=layer.getBoundingClientRect();
+ const {a,b}=wing.getScreenCTM();
+ const origin=new DOMPoint(189,42).matrixTransform(wing.getScreenCTM());
+ const x=origin.x-left, y=origin.y-top, unit=Math.hypot(a,b);
+ const angle=Math.atan2(b,a)*180/Math.PI;
+ const roof=Math.max(38,Math.min(h*.122,y*.53));
+ const sea=h*.846, turn=Math.max(18,w*.049);
+ const lead=Math.min(x*.5,(y-roof)*.88);
+ // The final approach shares the launch tangent, so the plane settles back in place.
+ const d=['M',x,y,
+   'C',x+lead,y-lead*.58, w*.4,roof,w*.59,roof,
+   'C',w*.82,roof,w-turn,h*.17,w-turn,h*.46,
+   'S',w*.85,sea,w*.64,sea,
+   'C',w*.5,sea,w*.4,sea-h*.078,w*.265,sea-h*.078,
+   'C',w*.105,sea-h*.078,turn,h*.68,turn,h*.50,
+   'C',turn,h*.34,x-lead,y+lead*.58,x,y].join(' ');
+ const rail=svgNode('path',{d,stroke:'#2784d6','stroke-width':Math.max(1.6,2.6*unit),fill:'none','stroke-dasharray':'5 8','stroke-linecap':'round'});
+ const mask=svgNode('mask',{id:'tail-fade',maskUnits:'userSpaceOnUse',x:0,y:0,width:w,height:h});
+ const stroke=svgNode('path',{d,fill:'none',stroke:'white','stroke-width':7});
+ mask.append(stroke);rail.setAttribute('mask','url(#tail-fade)');
+ const glider=wing.cloneNode(true);
+ glider.removeAttribute('class');
+ layer.append(mask,rail,glider);
+ const len=rail.getTotalLength(), tail=Math.min(310,w*.28);
+ stroke.setAttribute('stroke-dasharray',tail+' '+(len+tail));
+ launch.classList.add('flying');
+ wing.style.visibility='hidden';
+ const duration=Math.max(3000,Math.min(5400,len*1.2+850));
+ let last=performance.now(), elapsed=0;
+ const reset=()=>{
+   wing.style.visibility='';
+   layer.remove();launch.classList.remove('flying');
+   window.removeEventListener('resize',reset);
+ };
+ window.addEventListener('resize',reset);
+ function fly(now){
+   if(!layer.isConnected)return;
+   elapsed+=Math.min(40,Math.max(0,now-last));
+   last=now;
+   const t=Math.min(1,elapsed/duration);
+   if(t===1){reset();return}
+   // A short acceleration and deceleration, with an even cruising speed in between.
+   const ramp=.17;
+   const f=(t<ramp?t*t/(2*ramp):t>1-ramp?1-ramp-(1-t)**2/(2*ramp):t-ramp/2)/(1-ramp);
+   const pos=len*f, pt=rail.getPointAtLength(pos);
+   const p=rail.getPointAtLength(Math.max(0,pos-3)),q=rail.getPointAtLength(Math.min(len,pos+3));
+   const pitch=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI+30;
+   const lift=Math.min(1,t*6,(1-t)*6);
+   const tilt=pitch*lift+(t<.5?angle:0)*(1-lift);
+   const size=unit*(1-.28*Math.sin(Math.PI*f)**2);
+   glider.setAttribute('transform','translate('+pt.x+' '+pt.y+') rotate('+tilt+') scale('+size+') translate(-189 -42)');
+   stroke.setAttribute('stroke-dashoffset',tail-pos+34*size);
+   rail.style.opacity=.74*lift;
+   requestAnimationFrame(fly);
+ }
+ fly(last);
+});
+</script></body></html>
