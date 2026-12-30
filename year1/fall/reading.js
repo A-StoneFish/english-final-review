@@ -84,6 +84,29 @@ function render(){
  btn(last?'finish':'next',(last?(quiz?'自测回顾':unit===7?'回到首题':'下一单元'):'下一题')+ico('right'),'','forward')+'</div>';
  root.innerHTML=tools()+'<div class="spread">'+indexList()+'<section class="focus">'+task+content+nav+'</section></div>';
 }
+// The tour borrows the current sentence. Only the real quiz writes choices.
+notebook.tour=()=>{
+ const original={quiz,masked,hideZh,revealed,choices,review,showOptions};
+ const answer=current().answer;
+ const draw=(testing,hidden=false,picked=false)=>{
+  quiz=testing;masked=hidden;hideZh=false;review=false;showOptions=false;
+  revealed=new Set();choices=picked?{[part]:answer}:{};render();
+ };
+ draw(false);
+ return {
+  restore(){({quiz,masked,hideZh,revealed,choices,review,showOptions}=original);render()},
+  steps:[
+   ['.line.active,.mini.active','点题号，回到原句'],
+   ['.gap.chosen','把填入的词和前后搭配一起记'],
+   ['[data-act=mask]','遮住答案，试着自己填'],
+   ['.reveal-card','点这里，只揭晓这一空',()=>draw(false,true)],
+   ['[data-act=words]','词库里能查全部备选词的意思',()=>draw(false)],
+   ['[data-act=mode][data-v="1"]','换到选词自测'],
+   ['.option[data-v="'+answer+'"]','选中一空后，点词填入',()=>draw(true)],
+   ['.gap.chosen','答对变绿，这个词就用过了',()=>draw(true,false,true)]
+  ]
+ };
+};
 function go(i){
  if(!e.questions[i])return;
  part=i;review=false;showOptions=false;save('part:'+state(),part);render();

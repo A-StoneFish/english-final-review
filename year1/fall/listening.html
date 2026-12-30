@@ -492,21 +492,6 @@ a.home-link svg{display:block;flex-shrink:0}
 .heading .route b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:24vw}
 @media(max-width:790px){.reader .blank{min-height:22vh}.heading .route b{max-width:31vw}}
 @media(max-width:380px){.workspace .actions button{padding-inline:4px;font-size:11px}.workspace .guide-tools a.home-link svg{width:24px}.workspace .guide-tools{gap:3px}.workspace .actions{gap:4px}} @media(max-width:790px){.reader .blank{min-height:13vh}}
-</style><style>#methods{position:fixed;inset:0;background:#fffef6;border:5px solid var(--edge,#63bdff);padding:24px;color:#103e76;width:min(92vw,555px);max-height:85dvh;overflow:auto;margin:auto;border-radius:16px;text-align:left;font:16px/1.65 'Microsoft YaHei',sans-serif}
-#methods::backdrop{background:#0b284f91;backdrop-filter:blur(5px)}
-#methods h2{font:bold 21px 'Microsoft YaHei';display:inline-block}
-#methods button{display:inline-flex;color:#154779;background:#d6efff;cursor:pointer;border:0;border-radius:7px;padding:7px 11px;font:600 14px 'Microsoft YaHei'}
-#methods form button{position:absolute;right:15px;top:15px}
-#methods .choices{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0}
-#methods button[aria-pressed=true]{background:#165fa7;color:white}
-#methods #tour{background:#ffdb4c;margin-left:13px}
-#methods [hidden]{display:none!important}
-#methods ol{padding:0}
-#methods li{display:flex;gap:14px;margin-top:14px}
-#methods li b{font:italic bold 18px Georgia;color:#1d72b1}
-#methods p{margin:0}
-#methods .lead{border-bottom:1px dashed #8fbdcd;padding-bottom:8px}
-#methods .panel{display:block;width:auto;height:auto}
 </style></head><body>
 <svg class="library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs>
@@ -721,13 +706,13 @@ const shuffleButton='<button class="shuffle" data-go="shuffle" title="分别打�
 function quiz(g){
  return '<div class="page sheetpage testpaper"><div class="paperhead"><h2>Choose the best answer.</h2>'+shuffleButton+'</div><div class="quizflow"><div class="testgrid">'+g.qs.map(q=>quizItem(g,q)).join('')+'</div></div><div class="examfoot"><button data-go="redo" '+(!summary([g]).total?'disabled':'')+'>↻ 重做本篇</button><button data-go="switch">回看本篇原文</button><button class="forward" data-go="'+(idx<bank.length-1?'next':'home')+'">'+(idx<bank.length-1?'下一篇 →':'返回首页')+'</button></div></div>';
 }
-function render(m,to=0){
+function render(m,to=0,demo=false){
  if(shelf.open)shelf.close();
  mode=m;
  if(mode==='home'){landing();document.title='大一上 · 听力自习室'}
  else{
   idx=to;const g=bank[idx];unit=g.n-1;
-  state[mode]=idx;state[mode+"Uid"]=g.uid;state[mode==='read'?'hasRead':'hasExam']=true;save();
+  if(!demo){state[mode]=idx;state[mode+'Uid']=g.uid;state[mode==='read'?'hasRead':'hasExam']=true;save();}
   document.title='大一上 · 听力 U0'+g.n+' · '+(g.label||'视听说教程')+' · '+(mode==='read'?'对照背诵':'模拟自测');
   app.innerHTML='<main class="wrap workspace">'+headline(false)+trail(g)+(g.empty?pending(g):mode==='read'?study(g):quiz(g))+arrows()+'</main>';
   if(mode==='read'&&!g.empty)mark();
@@ -954,7 +939,7 @@ app.addEventListener('click',e=>{
  pocket.querySelector('.scene').style.backgroundImage=g.image?'url("'+g.image+'")':'none';
  pocket.querySelector('.memory-words').textContent=g.memo;
  pocket.querySelector('.memory-cues').innerHTML=g.qs.map(q=>'<div><i>'+pad(q.k)+'</i><span lang="en">'+memoryCue(q)+'</span></div>').join('');
- pocket.showModal();
+ if(!pocket.open)pocket.showModal();
 });
 pocket.addEventListener('click',e=>{
  if(e.target.closest('.memory-close'))pocket.close();
@@ -965,16 +950,4 @@ pocket.addEventListener('click',e=>{
 });
 
 render('home');</script>
-<script type="application/json" id="guide-labels">["点开记忆锦囊","背完点这里","点题号找原文","对照中文看","点这里回看选项"]</script><dialog id="methods" aria-label="使用指南"><form method="dialog"><button aria-label="关闭">×</button></form><h2>使用指南</h2><button id="tour">操作演示</button>
-   <div class="choices"><button type="button" aria-pressed="true">新闻</button><button type="button" aria-pressed="false">长对话</button><button type="button" aria-pressed="false">短文</button></div><div class="panel" >
-   <p class="lead">先抓事件，再补人物、时间和原因。</p><ol><li><b>01</b><div><strong>先听开头</strong><p>谁在哪里做了什么？先记事件，再补背景。</p></div></li><li><b>02</b><div><strong>分清数字</strong><p>把数字和单位记在一起，分清原来的数值和变化量。</p></div></li><li><b>03</b><div><strong>追问原因</strong><p>听到原因或后果时，回想它解释的是哪件事。</p></div></li></ol></div><div class="panel" hidden>
-   <p class="lead">分清两位说话人的态度和决定。</p><ol><li><b>01</b><div><strong>分开记人</strong><p>左右两列各记一位说话人，别把建议写到求助者名下。</p></div></li><li><b>02</b><div><strong>听出分歧</strong><p>一方提出办法后，听另一方接受、犹豫还是拒绝。</p></div></li><li><b>03</b><div><strong>确认决定</strong><p>回到最后几轮对话，区分提过的方案和最终行动。</p></div></li></ol></div><div class="panel" hidden>
-   <p class="lead">跟住文章主线。</p><ol><li><b>01</b><div><strong>抓住主题</strong><p>用几个词记下开头的问题或现象。</p></div></li><li><b>02</b><div><strong>跟住例子</strong><p>每听完一个例子，想想它说明了前面哪个观点。</p></div></li><li><b>03</b><div><strong>回看结尾</strong><p>把最后的建议或结论和开头的话题连起来。</p></div></li></ol></div></dialog>
-   <script>
-   const methods=document.getElementById('methods');
-   methods.querySelectorAll('.choices button').forEach((b,i)=>b.onclick=()=>{
-    methods.querySelectorAll('.choices button').forEach((t,j)=>t.setAttribute('aria-pressed',i===j));
-    methods.querySelectorAll('.panel').forEach((p,j)=>p.hidden=i!==j);
-   });
-   if(!document.querySelector('.qpair,.reading .original'))methods.querySelector('#tour').hidden=true;
-   </script><script src="guide.js?v=3" data-section="listening" data-title="听力对照背诵" data-color="#60bcf6"></script></body></html>
+<script src="guide.js?v=fall4" data-section="listening"></script></body></html>

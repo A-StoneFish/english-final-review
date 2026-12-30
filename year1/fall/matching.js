@@ -100,8 +100,8 @@ function updateFold(){
  link.querySelector('span').textContent=atEnd?'回到原文':'跳至译文';
 }
 window.addEventListener('resize',updateFold);
-function go(k){
- letter=letters.includes(k)?k:letters[0];save(positionKey(),letter);
+function go(k,demo=false){
+ letter=letters.includes(k)?k:letters[0];if(!demo)save(positionKey(),letter);
  const i=letters.indexOf(letter),last=i===letters.length-1;
  const p=article.paragraphs[letter];
  root.innerHTML='<div class="tools"><div class="study-switch">'+modes.map((m,j)=>btn('mode',ico(j?'pen':'book')+m,j,'',press(+quiz===j))).join('')+
@@ -124,6 +124,29 @@ function go(k){
   if(active)list.scrollTop=active.offsetTop-(list.clientHeight-active.offsetHeight)/2;
  }
 }
+// Use an actual match. Temporarily assign the preceding paragraph, then correct it.
+notebook.tour=()=>{
+ const original={quiz,choices,order,letter};
+ const q=questions().findIndex(q=>letters.indexOf(q.answer)>0);
+ const correct=questions()[q].answer,prev=letters[letters.indexOf(correct)-1];
+ const option='.statement[data-v="'+q+'"]';
+ choices={};order=questions().map((_,i)=>i);quiz=false;go(correct,true);
+ return {
+  restore(){({quiz,choices,order,letter}=original);go(letter,true)},
+  steps:[
+   ['.passage-en mark','先看原文里标出的线索'],
+   ['.matched-card .question mark','对照题干，看同一意思怎么改写'],
+   ['[data-act=index]','整篇速记可以回看全部配对'],
+   ['[data-act=mode][data-v="1"]','切到匹配自测'],
+   [option,'试点题干，填入当前段号 '+prev,()=>{quiz=true;go(prev,true)}],
+   ['[data-act=next]','刚填了 '+prev+'，再读下一段',()=>{choices[q]=prev;drawChoices()}],
+   [option,'发现 '+correct+' 更合适？再点这道题',()=>go(correct,true)],
+   [option,'已改成 '+correct+'，再点一次可取消',()=>{choices[q]=correct;drawChoices()}],
+   ['[data-act=shuffle]','只打乱题干，段落顺序不变'],
+   ['.utilities [data-act=check]','做完在这里核对答案']
+  ]
+ };
+};
 function modal(kind){
  let title,body;
  if(kind==='full'){

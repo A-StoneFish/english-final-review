@@ -19,11 +19,6 @@ const en=(html,cls='')=>'<div class="english '+cls+'" lang="en">'+html+'</div>';
 const panel=document.createElement('dialog');
 panel.id='pages-reader';panel.setAttribute('aria-labelledby','reader-name');document.body.append(panel);
 document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>$('#'+b.dataset.open).showModal());
-const tabs=[...document.querySelectorAll('.choices button')];
-tabs.forEach((b,i)=>b.onclick=()=>{
- tabs.forEach((t,j)=>t.setAttribute('aria-pressed',i===j));
- document.querySelectorAll('.panel').forEach((p,j)=>p.hidden=i!==j);
-});
 const directory=document.createElement('dialog');
 directory.id='directory';
 directory.setAttribute('aria-label','单元目录');
